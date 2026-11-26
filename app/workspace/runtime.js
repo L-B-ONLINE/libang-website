@@ -4,11 +4,11 @@ const DESKTOP = {
   height: 900,
   maxScale: 1.12,
   windows: {
-    identity: [96, 112, 570, 370, 2],
-    projects: [655, 85, 650, 470, 1],
-    activity: [495, 485, 620, 325, 3],
-    terminal: [75, 510, 465, 255, 4],
-    information: [1120, 575, 270, 230, 2],
+    identity: [84, 164, 605, 380, 2],
+    projects: [578, 96, 800, 445, 1],
+    activity: [525, 488, 610, 345, 3],
+    terminal: [48, 594, 565, 260, 4],
+    information: [1082, 610, 320, 228, 5],
   },
 };
 const TABLET = {
@@ -21,6 +21,18 @@ const TABLET = {
     activity: [195, 477, 549, 254, 3],
     terminal: [24, 724, 400, 245, 4],
     information: [469, 758, 275, 209, 2],
+  },
+};
+const MOBILE = {
+  width: 390,
+  height: 1050,
+  maxScale: 1.7,
+  windows: {
+    identity: [14, 130, 342, 330, 2],
+    projects: [38, 80, 338, 410, 1],
+    activity: [30, 460, 344, 300, 3],
+    terminal: [12, 665, 344, 250, 4],
+    information: [90, 835, 284, 230, 5],
   },
 };
 const PROJECTS = {
@@ -65,7 +77,7 @@ export function mountWorkspace(root) {
       maximized: false,
       offsets: {},
     }]));
-    return { active: "terminal", mobileApp: "identity", windows };
+    return { active: "information", mobileApp: "identity", windows };
   }
 
   function restoreState() {
@@ -84,7 +96,7 @@ export function mountWorkspace(root) {
           target.layer = record.layer;
         }
         target.maximized = record.maximized === true;
-        for (const view of ["desktop", "tablet"]) {
+        for (const view of ["desktop", "tablet", "mobile"]) {
           const value = record.offsets?.[view];
           if (Number.isFinite(value?.x) && Number.isFinite(value?.y)) {
             target.offsets[view] = { x: value.x, y: value.y };
@@ -117,10 +129,9 @@ export function mountWorkspace(root) {
   function scene() {
     const width = workspace.clientWidth;
     const barHeight = systemBar.offsetHeight;
-    if (compact.matches) return { compact: true };
 
-    const mode = tablet.matches ? "tablet" : "desktop";
-    const layout = tablet.matches ? TABLET : DESKTOP;
+    const mode = compact.matches ? "mobile" : tablet.matches ? "tablet" : "desktop";
+    const layout = compact.matches ? MOBILE : tablet.matches ? TABLET : DESKTOP;
     const scale = Math.min(width / layout.width, layout.maxScale);
     const offset = (width - layout.width * scale) / 2;
     const height = Math.max(
@@ -155,12 +166,6 @@ export function mountWorkspace(root) {
 
   function position(id, view) {
     const element = appWindows[id];
-    if (view.compact) {
-      for (const property of ["left", "top", "width", "height", "z-index"]) {
-        element.style.removeProperty(property);
-      }
-      return;
-    }
     const geometry = bounds(id, view);
     element.style.left = `${geometry.x}px`;
     element.style.top = `${geometry.y}px`;
@@ -183,18 +188,18 @@ export function mountWorkspace(root) {
   function render() {
     normalizeActive();
     const view = scene();
-    workspace.style.minHeight = view.compact ? "" : `${view.height}px`;
-    const active = view.compact ? state.mobileApp : state.active;
+    workspace.style.minHeight = `${view.height}px`;
+    const active = state.active;
     for (const [id, element] of Object.entries(appWindows)) {
       const record = state.windows[id];
-      const visible = record.status === "open" && (!view.compact || id === active);
+      const visible = record.status === "open";
       element.hidden = !visible;
       element.classList.toggle("is-active", visible && id === active);
-      element.classList.toggle("is-maximized", !view.compact && record.maximized);
+      element.classList.toggle("is-maximized", record.maximized);
       const titlebar = element.querySelector(".window-titlebar");
-      titlebar.tabIndex = view.compact ? -1 : 0;
+      titlebar.tabIndex = 0;
       const windowLabel = `${element.dataset.label} 창`;
-      titlebar.setAttribute("aria-label", view.compact ? windowLabel : `${windowLabel}, 방향키로 이동`);
+      titlebar.setAttribute("aria-label", `${windowLabel}, 방향키로 이동`);
       const maximize = element.querySelector('[data-window-action="maximize"]');
       maximize.setAttribute("aria-label", record.maximized ? "창 크기 복원" : "최대화");
       maximize.title = record.maximized ? "창 크기 복원" : "최대화";
@@ -210,19 +215,14 @@ export function mountWorkspace(root) {
   }
 
   function setActive(id) {
-    if (compact.matches) {
-      if (state.mobileApp === id) return false;
-      state.mobileApp = id;
-    } else {
-      if (state.active === id) return false;
-      state.active = id;
-      const highest = Math.max(...appIds.map((name) => state.windows[name].layer));
-      if (highest >= 10000) {
-        const ordered = [...appIds].sort((left, right) => state.windows[left].layer - state.windows[right].layer);
-        ordered.forEach((name, index) => { state.windows[name].layer = index + 1; });
-      }
-      state.windows[id].layer = Math.max(...appIds.map((name) => state.windows[name].layer)) + 1;
+    if (state.active === id && frontOpenWindow() === id) return false;
+    state.active = id;
+    const highest = Math.max(...appIds.map((name) => state.windows[name].layer));
+    if (highest >= 10000) {
+      const ordered = [...appIds].sort((left, right) => state.windows[left].layer - state.windows[right].layer);
+      ordered.forEach((name, index) => { state.windows[name].layer = index + 1; });
     }
+    state.windows[id].layer = Math.max(...appIds.map((name) => state.windows[name].layer)) + 1;
     return true;
   }
 
@@ -247,11 +247,10 @@ export function mountWorkspace(root) {
     if (status === "closed") state.windows[id].maximized = false;
     render();
     saveState();
-    appButtons.find((button) => button.dataset.open === id)?.focus();
+    root.querySelector(".workspace-menu summary").focus();
   }
 
   function toggleMaximize(id) {
-    if (compact.matches) return;
     setActive(id);
     const element = appWindows[id];
     clearTimeout(resizeTimers.get(id));
@@ -288,14 +287,14 @@ export function mountWorkspace(root) {
     listen(element, "pointerdown", () => bringToFront(id));
     listen(element, "focusin", () => bringToFront(id));
     listen(titlebar, "pointerdown", (event) => {
-      if (drag || event.button !== 0 || event.target.closest("button") || compact.matches || state.windows[id].maximized) return;
+      if (drag || event.button !== 0 || event.target.closest("button") || state.windows[id].maximized) return;
       const current = bounds(id, scene());
       drag = { id, pointer: event.pointerId, x: event.clientX, y: event.clientY, left: current.x, top: current.y };
       titlebar.setPointerCapture(event.pointerId);
       element.classList.add("is-dragging");
     });
     listen(titlebar, "pointermove", (event) => {
-      if (!drag || drag.pointer !== event.pointerId || compact.matches) return;
+      if (!drag || drag.pointer !== event.pointerId) return;
       moveWindow(id, drag.left + event.clientX - drag.x, drag.top + event.clientY - drag.y, scene());
     });
     for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
@@ -305,7 +304,7 @@ export function mountWorkspace(root) {
       if (!event.target.closest("button")) toggleMaximize(id);
     });
     listen(titlebar, "keydown", (event) => {
-      if (event.target !== titlebar || compact.matches || state.windows[id].maximized) return;
+      if (event.target !== titlebar || state.windows[id].maximized) return;
       const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
       if (!direction) return;
       event.preventDefault();
@@ -323,9 +322,22 @@ export function mountWorkspace(root) {
     });
   }
 
+  const appMenu = root.querySelector(".workspace-menu");
+  listen(document, "pointerdown", (event) => {
+    if (!appMenu.contains(event.target)) appMenu.open = false;
+  });
+  listen(document, "keydown", (event) => {
+    if (event.key === "Escape" && appMenu.open) {
+      appMenu.open = false;
+      appMenu.querySelector("summary").focus();
+    }
+  });
   for (const button of root.querySelectorAll("button[data-open]")) {
     button.setAttribute("aria-controls", `window-${button.dataset.open}`);
-    listen(button, "click", () => openApp(button.dataset.open, !button.closest(".system-bar")));
+    listen(button, "click", () => {
+      openApp(button.dataset.open, true);
+      appMenu.open = false;
+    });
   }
 
   listen(root.querySelector("#reset-layout"), "click", () => {

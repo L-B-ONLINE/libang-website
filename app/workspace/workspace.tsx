@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import Link from "@/components/site-link";
-import Reatic from "@/components/reatic";
 import CopyAddress from "../copy-address";
 import { LiveStatus } from "../server-status-provider";
 import { HeaderUtilities } from "../site-header";
@@ -48,8 +47,11 @@ export default function Workspace() {
       <header className="system-bar">
         <button className="system-brand" type="button" data-open="identity" aria-label="L.B ONLINE 소개 열기">
           <Sculk width={32} height={24} />
-          <span lang="en">L.B ONLINE</span>
+          <span lang="en">L.B</span>
         </button>
+        <button className="workspace-label" type="button" data-open="identity">Workspace</button>
+        <details className="workspace-menu">
+          <summary aria-label="응용 프로그램 메뉴"><span className="desktop-menu-label">Applications</span><span className="mobile-menu-label" aria-hidden="true">…</span></summary>
         <nav className="app-nav" aria-label="응용 프로그램">
           <button type="button" data-open="identity"><svg className="icon" aria-hidden="true"><use href="#icon-identity"></use></svg><span>소개</span></button>
           <button type="button" data-open="projects"><svg className="icon" aria-hidden="true"><use href="#icon-folder"></use></svg><span>프로젝트</span></button>
@@ -57,6 +59,7 @@ export default function Workspace() {
           <button type="button" data-open="terminal"><svg className="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg><span>터미널</span></button>
           <button type="button" data-open="information"><svg className="icon" aria-hidden="true"><use href="#icon-links"></use></svg><span>링크</span></button>
         </nav>
+        </details>
         <div className="workspace-tools">
           <HeaderUtilities appearance={false} />
           <button className="reset-layout" type="button" id="reset-layout" aria-label="창 배치 초기화" title="창 배치 초기화">
@@ -68,16 +71,13 @@ export default function Workspace() {
 
       <main className="workspace" id="desktop" tabIndex={-1}>
         <section className="window" id="window-identity" data-app="identity" data-label="소개" aria-labelledby="title-identity" tabIndex={-1}>
-          <WindowTitle id="identity">Identity</WindowTitle>
+          <WindowTitle id="identity">About L.B</WindowTitle>
           <div className="window-content identity-content">
+            <p className="identity-eyebrow" lang="en">Independent digital workspace</p>
             <div className="identity-top">
-              <div className="wordmark">
-                <Reatic label="wordmark" fetchPriority="high" className="workspace-wordmark" />
-                <h1 lang="en">L.B ONLINE</h1>
-              </div>
-              <figure className="sculk-art"><Sculk width={166} height={120} alt="L.B의 스컬크 로고" /></figure>
+              <div className="wordmark"><h1 lang="en">L.B ONLINE</h1></div>
             </div>
-            <p>리뱅은 마인크래프트 서버를 운영하는 그룹입니다.</p>
+            <p lang="en">Projects, applications and experiments.<br />An independent Minecraft server group.</p>
             <div className="identity-actions">
               <button type="button" className="text-button" data-open="projects">프로젝트 보기</button>
               <Link href="/guide#connect">접속 안내</Link>
@@ -101,9 +101,9 @@ export default function Workspace() {
               </div>
               <div className="project-records">
                 <ul className="project-list" aria-label="프로젝트 목록">
-                  <li data-kind="plugin"><button type="button" data-project="ecore" aria-pressed="true"><svg className="icon" aria-hidden="true"><use href="#icon-file"></use></svg><strong lang="en">eCore</strong><span lang="en">Kotlin</span></button></li>
-                  <li data-kind="plugin"><button type="button" data-project="lokawar" aria-pressed="false"><svg className="icon" aria-hidden="true"><use href="#icon-file"></use></svg><strong lang="en">LokaWar</strong><span lang="en">Java</span></button></li>
-                  <li data-kind="website"><button type="button" data-project="website" aria-pressed="false"><svg className="icon" aria-hidden="true"><use href="#icon-file"></use></svg><strong lang="en">L.B ONLINE 웹사이트</strong><span lang="en">TypeScript</span></button></li>
+                  <li data-kind="plugin"><button type="button" data-project="ecore" aria-pressed="true"><svg className="icon" aria-hidden="true"><use href="#icon-folder"></use></svg><strong lang="en">eCore</strong><span lang="en">Kotlin</span></button></li>
+                  <li data-kind="plugin"><button type="button" data-project="lokawar" aria-pressed="false"><svg className="icon" aria-hidden="true"><use href="#icon-folder"></use></svg><strong lang="en">LokaWar</strong><span lang="en">Java</span></button></li>
+                  <li data-kind="website"><button type="button" data-project="website" aria-pressed="false"><svg className="icon" aria-hidden="true"><use href="#icon-folder"></use></svg><strong lang="en">L.B ONLINE 웹사이트</strong><span lang="en">TypeScript</span></button></li>
                 </ul>
                 <div className="project-detail" id="project-detail" aria-live="polite">
                   <h3 id="project-name" lang="en">eCore</h3>
@@ -144,7 +144,7 @@ export default function Workspace() {
         </section>
 
         <section className="window" id="window-information" data-app="information" data-label="링크" aria-labelledby="title-information" tabIndex={-1}>
-          <WindowTitle id="information">Information</WindowTitle>
+          <WindowTitle id="information">Links</WindowTitle>
           <div className="window-content information-content">
             <ul className="resource-list">
               <li><a href="https://discord.libang.online"><span lang="en">Discord</span><svg className="icon" aria-hidden="true"><use href="#icon-external"></use></svg></a></li>
