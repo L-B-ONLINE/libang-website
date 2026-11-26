@@ -6,17 +6,25 @@ export function mountWorkspace(root) {
   const menuToggle = menu.querySelector("summary");
   const windows = new Map([...scene.querySelectorAll("[data-app]")].map((element) => [element.dataset.app, element]));
   const stacked = window.matchMedia("(max-width: 850px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let layer = windows.size;
   let drag;
 
   function activate(element, { reveal = false } = {}) {
     if (!element) return;
+    const changed = element.hidden || !element.classList.contains("is-active") ||
+      (stacked.matches && reveal && !element.classList.contains("is-front"));
     element.hidden = false;
     for (const panel of windows.values()) panel.classList.toggle("is-active", panel === element);
     element.style.zIndex = String(++layer);
     if (stacked.matches && reveal) {
       for (const panel of windows.values()) panel.classList.toggle("is-front", panel === element);
-      scene.scrollIntoView({ block: "start" });
+      if (changed) scene.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
+    }
+    if (changed && !reducedMotion.matches) {
+      element.animate([{ opacity: 0.85, scale: 0.985 }, { opacity: 1, scale: 1 }], {
+        duration: 210, easing: "cubic-bezier(.2,.8,.2,1)",
+      });
     }
     if (reveal) element.querySelector("[data-focus]").focus({ preventScroll: true });
   }
@@ -91,9 +99,13 @@ export function mountWorkspace(root) {
     if (!element) return;
     const action = event.target.closest("[data-action]");
     if (action?.dataset.action === "maximize") {
-      activate(element);
+      activate(element, { reveal: stacked.matches });
       action.setAttribute("aria-pressed", String(element.classList.toggle("is-expanded")));
     } else if (action) {
+      if (action.dataset.action === "close") {
+        element.classList.remove("is-expanded");
+        element.querySelector("[data-action=maximize]").setAttribute("aria-pressed", "false");
+      }
       element.hidden = true;
       menuToggle.focus();
     } else if (event.target.closest("[data-focus]") || (stacked.matches && !event.target.closest("button, a, input, label"))) {
