@@ -4,6 +4,17 @@
 
 리뱅 온라인의 Next.js / React 웹사이트입니다. vinext와 Cloudflare Workers에서 실행하고, 게시글과 가이드는 D1, 로그인은 Supabase Auth를 사용합니다.
 
+## 홈 작업 공간
+
+홈 화면은 소개, 프로젝트, 활동, 터미널, 링크 창으로 구성됩니다. 데스크톱에서는
+제목 표시줄을 끌거나 제목 표시줄에 초점을 두고 방향키로 창을 이동할 수 있습니다.
+모바일에서는 상단 앱 전환기를 사용하세요. 창 배치와 상태는 브라우저에 저장되며
+배치 초기화로 기본 위치를 복원할 수 있습니다.
+
+- [Apple Mac Employee Starter Guide, Finder](https://www.apple.com/business/enterprise/docs/resources/Mac_Employee_Starter_Guide.pdf#page=4)
+- [MDN corner-shape](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape)
+- [Poster House The Swiss Grid](https://swissgrid.posterhouse.org/)
+
 ## 개발 및 검증
 
 Node.js 24 LTS와 pnpm 11.25.0을 사용합니다.

@@ -57,7 +57,7 @@ function setAppearance(value: string) {
   window.dispatchEvent(new Event(themeChangeEvent));
 }
 
-export default function SiteHeader() {
+export function HeaderUtilities({ appearance = true }: { appearance?: boolean }) {
   const pathname = usePathname();
   const search = useSiteSearch();
   const { session, client, loading: authLoading } = useAuth();
@@ -96,7 +96,79 @@ export default function SiteHeader() {
   }, [session?.access_token]);
 
   return (
-    <header className="site-header brand-header">
+    <div className="header-utilities">
+      <DropdownMenu open={accountOpen} onOpenChange={open => setMenuPath(open ? pathname : null)} modal={false}>
+        <DropdownMenuTrigger asChild>
+          <button type="button" className="account-trigger" aria-label="계정 메뉴" title="계정 메뉴">
+            {authLoading || identityLoading ? (
+              appearance ? <span aria-hidden="true" className="account-placeholder" /> : <UserRound size={18} />
+            ) : player?.skinUrl ? (
+              <SkinFace key={player.skinUrl} skinUrl={player.skinUrl} fallback={<UserRound size={18} />} />
+            ) : <UserRound size={18} />}
+            {session && <span className="signed-in-indicator" />}
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="end"
+          sideOffset={10}
+          collisionPadding={16}
+          className="account-dropdown"
+          onCloseAutoFocus={event => { if (search.open) event.preventDefault(); }}
+        >
+          <DropdownMenuLabel className="account-identity">
+            <strong>{session ? <PlayerName userId={session.user.id} name={name} /> : "리뱅 계정"}</strong>
+            {session && <span>{session.user.email}</span>}
+          </DropdownMenuLabel>
+          <DropdownMenuGroup>
+            {session ? (
+              <>
+                <DropdownMenuItem asChild className="account-item"><Link href="/profile"><UserRound size={17} />프로필 보기</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild className="account-item"><Link href="/account"><Settings size={17} />계정 설정</Link></DropdownMenuItem>
+                {isOwner && <DropdownMenuItem asChild className="account-item"><Link href="/admin"><Shield size={17} />관리자</Link></DropdownMenuItem>}
+              </>
+            ) : (
+              <>
+                <DropdownMenuItem asChild className="account-item"><Link href="/login"><LogIn size={17} />로그인</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild className="account-item"><Link href="/login?mode=signup"><UserPlus size={17} />가입하기</Link></DropdownMenuItem>
+              </>
+            )}
+          </DropdownMenuGroup>
+          <DropdownMenuItem asChild className="account-item"><Link href="/saved"><Bookmark size={17} />내 보관함</Link></DropdownMenuItem>
+          {appearance && (<>
+            <DropdownMenuSeparator className="account-separator" />
+            <DropdownMenuLabel className="appearance-label">화면 모드</DropdownMenuLabel>
+            <DropdownMenuRadioGroup value={theme} onValueChange={setAppearance} className="appearance-options">
+              {appearances.map(({ key, label }) => (
+                <DropdownMenuRadioItem key={key} value={key} className="appearance-choice" onSelect={event => event.preventDefault()}>
+                  {label}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </>)}
+          {session && (
+            <>
+              <DropdownMenuSeparator className="account-separator" />
+              <DropdownMenuItem className="account-item signout-item" onSelect={() => { void client?.auth.signOut(); }}>
+                <LogOut size={17} />로그아웃
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <button className="header-search-toggle" type="button" aria-label="통합 검색 열기" title="통합 검색 (Ctrl+K / ⌘K)" onClick={search.show}>
+        <Search size={19} />
+      </button>
+      {appearance && <button className="theme-toggle" type="button" aria-pressed={dark} onClick={() => setAppearance(dark ? "light" : "dark")}>
+        <Reatic label="mode" />
+      </button>}
+    </div>
+  );
+}
+
+export default function SiteHeader() {
+  const pathname = usePathname();
+  return (
+    <header className="site-header brand-header workspace-site-header">
       <div className="header-line">
         <Link href="/" className="brand" aria-label="리뱅 온라인 홈">
           <Reatic label="wordmark" decorative />
@@ -111,70 +183,7 @@ export default function SiteHeader() {
           ))}
         </nav>
 
-        <div className="header-utilities">
-          <DropdownMenu open={accountOpen} onOpenChange={open => setMenuPath(open ? pathname : null)} modal={false}>
-            <DropdownMenuTrigger asChild>
-              <button type="button" className="account-trigger" aria-label="계정 메뉴" title="계정 메뉴">
-                {authLoading || identityLoading ? (
-                  <span aria-hidden="true" className="account-placeholder" />
-                ) : player?.skinUrl ? (
-                  <SkinFace key={player.skinUrl} skinUrl={player.skinUrl} fallback={<UserRound size={18} />} />
-                ) : <UserRound size={18} />}
-                {session && <span className="signed-in-indicator" />}
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              sideOffset={10}
-              collisionPadding={16}
-              className="account-dropdown"
-              onCloseAutoFocus={event => { if (search.open) event.preventDefault(); }}
-            >
-              <DropdownMenuLabel className="account-identity">
-                <strong>{session ? <PlayerName userId={session.user.id} name={name} /> : "리뱅 계정"}</strong>
-                {session && <span>{session.user.email}</span>}
-              </DropdownMenuLabel>
-              <DropdownMenuGroup>
-                {session ? (
-                  <>
-                    <DropdownMenuItem asChild className="account-item"><Link href="/profile"><UserRound size={17} />프로필 보기</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild className="account-item"><Link href="/account"><Settings size={17} />계정 설정</Link></DropdownMenuItem>
-                    {isOwner && <DropdownMenuItem asChild className="account-item"><Link href="/admin"><Shield size={17} />관리자</Link></DropdownMenuItem>}
-                  </>
-                ) : (
-                  <>
-                    <DropdownMenuItem asChild className="account-item"><Link href="/login"><LogIn size={17} />로그인</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild className="account-item"><Link href="/login?mode=signup"><UserPlus size={17} />가입하기</Link></DropdownMenuItem>
-                  </>
-                )}
-              </DropdownMenuGroup>
-              <DropdownMenuItem asChild className="account-item"><Link href="/saved"><Bookmark size={17} />내 보관함</Link></DropdownMenuItem>
-              <DropdownMenuSeparator className="account-separator" />
-              <DropdownMenuLabel className="appearance-label">화면 모드</DropdownMenuLabel>
-              <DropdownMenuRadioGroup value={theme} onValueChange={setAppearance} className="appearance-options">
-                {appearances.map(({ key, label }) => (
-                  <DropdownMenuRadioItem key={key} value={key} className="appearance-choice" onSelect={event => event.preventDefault()}>
-                    {label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-              {session && (
-                <>
-                  <DropdownMenuSeparator className="account-separator" />
-                  <DropdownMenuItem className="account-item signout-item" onSelect={() => { void client?.auth.signOut(); }}>
-                    <LogOut size={17} />로그아웃
-                  </DropdownMenuItem>
-                </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <button className="header-search-toggle" type="button" aria-label="통합 검색 열기" title="통합 검색 (Ctrl+K / ⌘K)" onClick={search.show}>
-            <Search size={19} />
-          </button>
-          <button className="theme-toggle" type="button" aria-pressed={dark} onClick={() => setAppearance(dark ? "light" : "dark")}>
-            <Reatic label="mode" />
-          </button>
-        </div>
+        <HeaderUtilities />
       </div>
     </header>
   );

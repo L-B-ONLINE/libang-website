@@ -7,8 +7,9 @@ import "./design.css";
 import "./portal.css";
 import "./dongwon-roadmap.css";
 import "./brand-refinement.css";
+import "./workspace/workspace.css";
 import Reatic from "@/components/reatic";
-import SiteHeader from "./site-header";
+import SiteChrome from "./site-chrome";
 import { AuthProvider } from "./auth-provider";
 import SiteFooter from "./site-footer";
 import { PlayerIdentityProvider } from "./player-identity";
@@ -42,11 +43,7 @@ export default function RootLayout({
               <SearchProvider>
                 <ServerStatusProvider>
                   <a className="skip-link" href="#main-content"><Reatic label="skip" /></a>
-                  <div className="site-layout">
-                    <SiteHeader />
-                    <div id="main-content" tabIndex={-1}>{children}</div>
-                    <SiteFooter />
-                  </div>
+                  <SiteChrome footer={<SiteFooter />}>{children}</SiteChrome>
                 </ServerStatusProvider>
               </SearchProvider>
             </BookmarksProvider>
