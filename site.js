@@ -1,3 +1,5 @@
+const ko = document.documentElement.lang === 'ko';
+
 // Copy the server address
 for (const button of document.querySelectorAll('[data-copy]')) {
   const label = button.querySelector('span');
@@ -6,9 +8,9 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
-      label.textContent = 'Copied';
+      label.textContent = ko ? '복사했어요' : 'Copied';
     } catch {
-      label.textContent = "Couldn't copy";
+      label.textContent = ko ? '복사하지 못했어요' : "Couldn't copy";
     }
     clearTimeout(timer);
     timer = setTimeout(() => { label.textContent = original; }, 1800);

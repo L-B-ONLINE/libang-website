@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skkaemok, 리뱅 온라인</title>
+<meta name="description" content="이름표, 채팅 이름, 스킨을 바꾸는 Paper용 Skript 애드온이에요.">
+<meta property="og:title" content="Skkaemok, 리뱅 온라인">
+<meta property="og:description" content="이름표, 채팅 이름, 스킨을 바꾸는 Paper용 Skript 애드온이에요.">
+<link rel="alternate" hreflang="en" href="https://lb-online.pages.dev/skkaemok">
+<link rel="alternate" hreflang="ko" href="https://lb-online.pages.dev/ko-skkaemok">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#eadbc0}
+a{color:#3a2314}a:hover{color:#8a4b20}
+code,pre{font-family:'IBM Plex Mono',ui-monospace,monospace}
+a:focus-visible,pre:focus-visible{outline:3px solid #8a4b20;outline-offset:3px}
+@media (pointer:fine){.loose{cursor:grab}.loose:active{cursor:grabbing}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div style="word-break: keep-all; font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #3a2314; background: #eadbc0; font-size: 17px; line-height: 1.55; overflow-x: clip">
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; font-weight: 500">
+  <a href="ko.html" aria-label="리뱅 온라인 홈" style="display: flex; align-items: center; min-height: 44px; margin-right: auto">
+    <svg viewBox="0 0 208 116" aria-hidden="true" style="display: block; width: 63px; height: 37px"><path fill="#4a2c1a" fill-rule="evenodd" d="M6 8 62 4 64 62 27 65 28 86 64 83 65 104 8 108 6 46 43 43 42 25 7 28z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M75 2 96 5 93 112 73 109z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M110 6 126 4 127 20 140 19 139 3 155 5 156 57 111 60zM126 35 141 34 141 43 127 45z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M164 6 178 4 179 23 189 22 188 2 204 3 203 60 189 59 189 38 179 39 178 57 165 58z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M144 74 164 67 188 69 203 83 199 103 179 113 152 110 137 95zM158 86 170 82 183 86 183 95 170 100 158 95z"></path></svg>
+  </a>
+  <a href="skkaemok.html" lang="en" hreflang="en" style="display: flex; align-items: center; min-height: 44px; text-decoration: none">English</a>
+</header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-end">
+  <h1 style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: clamp(52px, 9vw, 124px); line-height: 0.92; font-weight: 700; letter-spacing: -0.04em">Skkaemok</h1>
+  <div style="flex: 1 1 400px; min-width: 0">
+    <p style="margin: 0; font-size: 19px">Skkaemok은 Paper용 Skript 애드온이에요. 플레이어의 이름표, 탭 목록 이름, 채팅 이름, 스킨을 바꿔요. 모두에게 똑같이 보이게도, 보는 사람마다 다르게도 할 수 있어요.</p>
+    <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center">
+      <a href="https://modrinth.com/plugin/skkaemok" style="display: flex; align-items: center; height: 50px; padding: 0 22px; background: #4a2c1a; color: #fbf4e4; font-weight: 700; text-decoration: none">Modrinth에서 받기</a>
+      <a href="https://github.com/kkaemok/Skkaemok/wiki" style="display: flex; align-items: center; min-height: 44px; font-weight: 700">문서</a>
+      <a href="https://github.com/kkaemok/Skkaemok" style="display: flex; align-items: center; min-height: 44px; font-weight: 700">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section style="background: #d9bd91">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 88px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
+    <div style="flex: 1 1 340px; min-width: 0">
+      <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.8px">닉네임</h2>
+      <p style="margin: 14px 0 0">한 줄이면 이름표, 채팅 이름, 탭 목록 이름이 모두 바뀌어요. 16자가 넘어도 되고 그라데이션, 색, 띄어쓰기, 한글과 다른 유니코드 문자도 쓸 수 있어요.</p>
+      <pre tabindex="0" style="margin: 22px 0 0; padding: 18px 20px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere">set nick of player to "&lt;gradient:#fe1010:#1550ee&gt;Knight of the Eclipse and the Dawn&lt;/gradient&gt;"</pre>
+    </div>
+    <div style="flex: 2 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <figure class="loose" data-tilt="-2" style="position: relative; flex: 3 1 300px; min-width: 0; margin: 0; box-sizing: border-box; padding: 14px 14px 16px; transform: rotate(-2deg); z-index: 1">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(4px 4px, 26% 4px, 68% 8px, calc(100% - 7px) 10px, calc(100% - 0px) 43%, calc(100% - 1px) calc(100% - 9px), 59% calc(100% - 0px), 22% calc(100% - 4px), 0px calc(100% - 2px), 3px 57%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: 0px; left: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 5px 80%, 1px 60%, 6px 40%, 0px 20%, 5px 0%, calc(100% - 0px) 0%, calc(100% - 5px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 6px) 100%); transform: rotate(-39.7deg)"></span><span style="position: absolute; top: 0px; right: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 6px 80%, 1px 60%, 5px 40%, 1px 20%, 5px 0%, calc(100% - 1px) 0%, calc(100% - 6px) 20%, calc(100% - 1px) 40%, calc(100% - 5px) 60%, calc(100% - 0px) 80%, calc(100% - 6px) 100%); transform: rotate(36.3deg)"></span></div><img src="img/gradient.png" alt="플레이어 머리 위에 뜬 긴 그라데이션 닉네임" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+      <figure class="loose" data-tilt="2.5" style="position: relative; flex: 2 1 220px; min-width: 0; margin: 64px 0 0; box-sizing: border-box; padding: 12px 12px 14px; transform: rotate(2.5deg); z-index: 1">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(2px 6px, 28% 3px, 72% 6px, calc(100% - 8px) 1px, calc(100% - 1px) 42%, calc(100% - 10px) calc(100% - 3px), 63% calc(100% - 1px), 24% calc(100% - 11px), 10px calc(100% - 6px), 5px 58%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: -17px; left: calc(44% - 58px); width: 116px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(1px 100%, 6px 80%, 1px 60%, 6px 40%, 1px 20%, 5px 0%, calc(100% - 0px) 0%, calc(100% - 6px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 0px) 80%, calc(100% - 5px) 100%); transform: rotate(4.9deg)"></span></div><img src="img/tab-list.png" alt="탭 목록에 표시된 바뀐 이름들" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap-reverse; gap: 40px 72px; align-items: center">
+  <figure class="loose" data-tilt="1.5" style="position: relative; flex: 1 1 420px; min-width: 0; margin: 0; box-sizing: border-box; padding: 14px 14px 16px; transform: rotate(1.5deg); z-index: 1">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(1px 8px, 29% 1px, 73% 9px, calc(100% - 11px) 7px, calc(100% - 7px) 41%, calc(100% - 1px) calc(100% - 0px), 64% calc(100% - 7px), 25% calc(100% - 6px), 3px calc(100% - 9px), 5px 59%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: 0px; left: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 6px 80%, 0px 60%, 6px 40%, 1px 20%, 6px 0%, calc(100% - 1px) 0%, calc(100% - 5px) 20%, calc(100% - 0px) 40%, calc(100% - 5px) 60%, calc(100% - 1px) 80%, calc(100% - 5px) 100%); transform: rotate(-32.7deg)"></span><span style="position: absolute; top: 0px; right: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(1px 100%, 6px 80%, 0px 60%, 6px 40%, 0px 20%, 5px 0%, calc(100% - 1px) 0%, calc(100% - 6px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 5px) 100%); transform: rotate(39.4deg)"></span></div><img src="img/viewer-only.png" alt="특정 플레이어에게만 보이는 닉네임" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+  <div style="flex: 1 1 380px; min-width: 0">
+    <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.8px; text-wrap: balance">보는 사람마다 다른 이름과 스킨</h2>
+    <p style="margin: 14px 0 0">플레이어마다 다른 이름이나 스킨을 보여 줄 수 있어요.</p>
+    <pre tabindex="0" style="margin: 22px 0 0; padding: 18px 20px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere">set nick of {_target} for {_viewer} to "&lt;aqua&gt;Only Tester Sees This"</pre>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center">
+  <div style="flex: 1 1 380px; min-width: 0">
+    <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.8px; text-wrap: balance">명령어에서도 닉네임</h2>
+    <p style="margin: 14px 0 0; max-width: 480px"><code>/tp</code>, <code>/msg</code> 같은 바닐라 명령어에서도 닉네임을 쓸 수 있고 Tab 자동 완성도 돼요. 특정 플레이어에게만 보이는 닉네임까지, 각자에게 보이는 이름이 그대로 떠요.</p>
+  </div>
+  <figure class="loose" data-tilt="-1.5" style="position: relative; flex: 1 1 420px; min-width: 0; margin: 0; box-sizing: border-box; padding: 14px 14px 16px; transform: rotate(-1.5deg); z-index: 1">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(4px 3px, 37% 6px, 67% 11px, calc(100% - 3px) 4px, calc(100% - 2px) 48%, calc(100% - 7px) calc(100% - 5px), 58% calc(100% - 1px), 33% calc(100% - 8px), 9px calc(100% - 1px), 2px 52%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: 0px; left: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 5px 80%, 0px 60%, 5px 40%, 0px 20%, 5px 0%, calc(100% - 0px) 0%, calc(100% - 5px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 5px) 100%); transform: rotate(-33.7deg)"></span><span style="position: absolute; top: 0px; right: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 6px 80%, 1px 60%, 5px 40%, 1px 20%, 5px 0%, calc(100% - 1px) 0%, calc(100% - 6px) 20%, calc(100% - 0px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 6px) 100%); transform: rotate(36.2deg)"></span></div><img src="img/msg-list.png" alt="마인크래프트 명령어 창의 닉네임 자동 완성" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+</section>
+
+<section style="background: #6b4226; color: #fbf4e4">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 72px">
+    <h2 style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.8px">다른 기능</h2>
+    <div style="flex: 3 1 560px; min-width: 0; columns: 2 280px; column-gap: 48px">
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">스킨</strong>다른 플레이어의 스킨을 복사하거나, 마인크래프트 닉네임이나 이미지 URL로 불러와요.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">임시 변경</strong>정한 시간이 지나면 저절로 되돌아가요.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">프리셋</strong>모습을 저장해 두고 다시 쓰거나, 한 플레이어의 모습을 다른 플레이어에게 복사해요.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">이름표 숨기기</strong>고른 플레이어에게만 이름표를 숨겨요.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">이벤트</strong>모든 변경을 취소하거나 그에 맞춰 반응할 수 있어요.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">다른 플러그인</strong>바닐라 스코어보드 팀, LuckPerms 칭호, TAB이 그대로 작동해요.</p>
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 40px; box-sizing: border-box">
+  <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.8px">빠르게 시작하기</h2>
+  <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-start">
+    <pre tabindex="0" aria-label="닉네임 명령어 예시" style="flex: 3 1 460px; min-width: 0; box-sizing: border-box; margin: 0; padding: 24px 26px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre">command /nick [&lt;text&gt;]:
+    trigger:
+        if arg-1 is not set:
+            send "Usage: /nick &lt;name|reset&gt;" to player
+        else if arg-1 is "reset":
+            reset nick of player
+            send "Your nickname was reset." to player
+        else:
+            set nick of player to arg-1
+            if last skkaemok change result of player is "success":
+                send "You are now %plain nick of player%." to player
+            else:
+                send last skkaemok change reason of player to player</pre>
+    <div style="flex: 2 1 340px; min-width: 0">
+      <h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700">잠깐 변장하기</h3>
+      <pre tabindex="0" aria-label="변장 명령어 예시" style="margin: 14px 0 0; padding: 20px 22px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre">command /disguise &lt;player&gt;:
+    trigger:
+        # arg-1에게만, 1분 동안만
+        # 새 이름이 보여요.
+        set nick of player for arg-1 to "&lt;gray&gt;Stranger" for 1 minute</pre>
+      <p style="margin: 18px 0 0">이름에는 MiniMessage 서식과 <code>&amp;aKnight</code> 같은 기존 색 코드를 쓸 수 있어요. 클릭이나 호버 같은 상호작용 태그는 그냥 글자로 남아요.</p>
+      <p style="margin: 10px 0 0">모든 문법과 예시는 <a href="https://github.com/kkaemok/Skkaemok/wiki/Syntax">문법 위키</a>와 <a href="https://skripthub.net/docs/?addon=skkaemok">SkriptHub</a>에 있어요.</p>
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 104px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-start">
+  <div style="position: relative; z-index: 0; flex: 2 1 320px; min-width: 0; box-sizing: border-box; padding: 30px 32px 34px; transform: rotate(-1deg)">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #d9bd91; clip-path: polygon(0px 4px, 24% 4px, 68% 6px, calc(100% - 6px) 9px, calc(100% - 0px) 50%, calc(100% - 0px) calc(100% - 4px), 59% calc(100% - 4px), 20% calc(100% - 7px), 10px calc(100% - 0px), 1px 50%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: 0px; left: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 6px 80%, 0px 60%, 5px 40%, 1px 20%, 5px 0%, calc(100% - 1px) 0%, calc(100% - 6px) 20%, calc(100% - 0px) 40%, calc(100% - 6px) 60%, calc(100% - 0px) 80%, calc(100% - 5px) 100%); transform: rotate(-36.2deg)"></span><span style="position: absolute; top: 0px; right: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(1px 100%, 6px 80%, 0px 60%, 6px 40%, 1px 20%, 6px 0%, calc(100% - 1px) 0%, calc(100% - 5px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 5px) 100%); transform: rotate(36.9deg)"></span></div>
+    <h2 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 700">필요한 것</h2>
+    <dl style="margin: 16px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px">
+      <dt style="font-weight: 700">Paper</dt><dd style="margin: 0">1.21.5 이상</dd>
+      <dt style="font-weight: 700">Java</dt><dd style="margin: 0">21 이상</dd>
+      <dt style="font-weight: 700"><a href="https://modrinth.com/plugin/skript">Skript</a></dt><dd style="margin: 0">2.17.1 이상</dd>
+      <dt style="font-weight: 700"><a href="https://modrinth.com/plugin/packetevents">PacketEvents</a></dt><dd style="margin: 0">2.14.0 이상</dd>
+    </dl>
+    <p style="margin: 16px 0 0">LuckPerms와 TAB은 없어도 돼요.</p>
+  </div>
+  <div style="position: relative; z-index: 0; flex: 3 1 460px; min-width: 0; box-sizing: border-box; margin-top: 28px; padding: 32px 36px 36px; transform: rotate(0.7deg)">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(5px 7px, 32% 7px, 70% 9px, calc(100% - 8px) 7px, calc(100% - 3px) 68%, calc(100% - 6px) calc(100% - 4px), 61% calc(100% - 1px), 28% calc(100% - 4px), 2px calc(100% - 3px), 6px 32%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: 0px; left: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(1px 100%, 6px 80%, 0px 60%, 6px 40%, 1px 20%, 5px 0%, calc(100% - 0px) 0%, calc(100% - 6px) 20%, calc(100% - 0px) 40%, calc(100% - 5px) 60%, calc(100% - 0px) 80%, calc(100% - 6px) 100%); transform: rotate(-39.3deg)"></span><span style="position: absolute; top: 0px; right: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 6px 80%, 1px 60%, 5px 40%, 1px 20%, 6px 0%, calc(100% - 1px) 0%, calc(100% - 5px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 0px) 80%, calc(100% - 5px) 100%); transform: rotate(39.4deg)"></span></div>
+    <h2 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 700">설치 방법</h2>
+    <ol style="margin: 14px 0 0; padding-left: 22px">
+      <li style="padding: 3px 0">Skript를 설치하세요.</li>
+      <li style="padding: 3px 0">Skkaemok JAR 파일을 <code>plugins/</code>에 넣으세요.</li>
+      <li style="padding: 3px 0">서버를 재시작하세요.</li>
+    </ol>
+    <p style="margin: 16px 0 0">PacketEvents가 없으면 Skkaemok이 최신 안정 2.x 버전을 내려받아요. 다운로드가 끝나면 한 번 더 재시작하세요. PacketEvents를 직접 설치하려면 <code>config.yml</code>에서 <code style="overflow-wrap: anywhere">dependencies.packetevents.auto-download: false</code>로 설정하세요. 서버를 여러 개 운영한다면 이렇게 해야 모두 테스트한 같은 버전을 쓰게 돼요.</p>
+    <p style="margin: 12px 0 0">Velocity나 BungeeCord 네트워크에서는 Paper 서버마다 Skkaemok을 설치하세요. 이름은 서버마다 따로 저장되니 플러그인 폴더도 따로 두세요. 자세한 내용은 <a href="https://github.com/kkaemok/Skkaemok/wiki/Known-Limitations#velocity-and-bungeecord-networks">알려진 제한 사항</a>을 보세요.</p>
+  </div>
+</section>
+
+</div>
+<script src="site.js?v=bc0ec3aa"></script>
+</body>
+</html>
