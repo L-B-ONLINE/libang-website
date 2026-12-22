@@ -39,3 +39,14 @@ for (const paper of document.querySelectorAll('.loose')) {
     addEventListener('pointercancel', () => stop.abort(), { signal });
   });
 }
+
+// Top bar: slides in once the big logo has scrolled away
+const bar = document.getElementById('bar');
+const logo = document.getElementById('logo');
+if (bar && logo) {
+  new IntersectionObserver(([entry]) => {
+    const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    bar.style.transform = show ? 'translateY(0)' : 'translateY(-100%)';
+    bar.style.visibility = show ? 'visible' : 'hidden';
+  }).observe(logo);
+}
