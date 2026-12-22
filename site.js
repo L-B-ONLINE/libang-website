@@ -39,30 +39,3 @@ for (const paper of document.querySelectorAll('.loose')) {
     addEventListener('pointercancel', () => stop.abort(), { signal });
   });
 }
-
-// Skkaemok nickname demo
-const nick = document.getElementById('nick');
-if (nick) {
-  const tag = document.getElementById('tag');
-  const text = document.getElementById('tag-text');
-  const buttons = [...document.querySelectorAll('[data-look]')];
-  const gradient = text.style.cssText;
-  const styles = { Gradient: gradient, Aqua: 'color: #55ffff', White: 'color: #ffffff', Hidden: '' };
-  let look = 'Gradient';
-  const show = (next) => {
-    look = next;
-    tag.hidden = look === 'Hidden';
-    text.style.cssText = styles[look];
-    for (const b of buttons) {
-      const on = b.dataset.look === look;
-      b.setAttribute('aria-pressed', on);
-      b.style.background = on ? '#3a2314' : '#fbf4e4';
-      b.style.color = on ? '#fbf4e4' : '#3a2314';
-    }
-  };
-  nick.addEventListener('input', () => {
-    text.textContent = nick.value.trim() ? nick.value : 'Steve';
-    if (look === 'Hidden') show('Gradient');
-  });
-  for (const b of buttons) b.addEventListener('click', () => show(b.dataset.look));
-}

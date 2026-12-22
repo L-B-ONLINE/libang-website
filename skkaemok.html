@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skkaemok, L.B ONLINE</title>
-<meta name="description" content="A Skript addon for Paper that changes nametags, chat names and skins. Try it in your browser.">
+<meta name="description" content="A Skript addon for Paper that changes nametags, chat names and skins.">
 <meta property="og:title" content="Skkaemok, L.B ONLINE">
-<meta property="og:description" content="A Skript addon for Paper that changes nametags, chat names and skins. Try it in your browser.">
+<meta property="og:description" content="A Skript addon for Paper that changes nametags, chat names and skins.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:Monocraft;src:url(fonts/monocraft.ttf)}
 body{margin:0;background:#eadbc0}
 a{color:#3a2314}a:hover{color:#8a4b20}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8a4b20;outline-offset:3px}
+code,pre{font-family:'IBM Plex Mono',ui-monospace,monospace}
+a:focus-visible,pre:focus-visible{outline:3px solid #8a4b20;outline-offset:3px}
+@media (pointer:fine){.loose{cursor:grab}.loose:active{cursor:grabbing}}
 </style>
 <style>[hidden]{display:none!important}</style>
 </head>
 <body>
-<div style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #3a2314; background: #eadbc0; font-size: 17px; line-height: 1.55">
+<div style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #3a2314; background: #eadbc0; font-size: 17px; line-height: 1.55; overflow-x: clip">
 
 <header style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; font-weight: 500">
   <a href="./" aria-label="L.B ONLINE home" style="display: flex; align-items: center; min-height: 44px; margin-right: auto">
@@ -27,43 +28,113 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8a4b
   <a href="./" style="display: flex; align-items: center; min-height: 44px; text-decoration: none">Home</a>
 </header>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end">
-  <h1 style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: clamp(52px, 8vw, 104px); line-height: 0.95; font-weight: 700; letter-spacing: -0.035em">Skkaemok</h1>
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-end">
+  <h1 style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: clamp(52px, 9vw, 124px); line-height: 0.92; font-weight: 700; letter-spacing: -0.04em">Skkaemok</h1>
+  <div style="flex: 1 1 400px; min-width: 0">
+    <p style="margin: 0; font-size: 19px">Skkaemok is a Skript addon for Paper. It changes player nametags, tab-list names, chat names and skins, for everyone or for one viewer at a time.</p>
+    <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center">
+      <a href="https://modrinth.com/plugin/skkaemok" style="display: flex; align-items: center; height: 50px; padding: 0 22px; background: #4a2c1a; color: #fbf4e4; font-weight: 700; text-decoration: none">Get it on Modrinth</a>
+      <a href="https://github.com/kkaemok/Skkaemok/wiki" style="display: flex; align-items: center; min-height: 44px; font-weight: 700">Documentation</a>
+      <a href="https://github.com/kkaemok/Skkaemok" style="display: flex; align-items: center; min-height: 44px; font-weight: 700">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section style="background: #d9bd91">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 88px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
+    <div style="flex: 1 1 340px; min-width: 0">
+      <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.8px">Nicknames</h2>
+      <p style="margin: 14px 0 0">One line changes the nametag, chat name and tab-list name. Names can be longer than 16 characters and use gradients, colors, spaces, Korean and other Unicode text.</p>
+      <pre tabindex="0" style="margin: 22px 0 0; padding: 18px 20px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere">set nick of player to "&lt;gradient:#fe1010:#1550ee&gt;Knight of the Eclipse and the Dawn&lt;/gradient&gt;"</pre>
+    </div>
+    <div style="flex: 2 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <figure class="loose" data-tilt="-2" style="position: relative; flex: 3 1 300px; min-width: 0; margin: 0; box-sizing: border-box; background: #fbf4e4; padding: 14px 14px 16px; transform: rotate(-2deg); z-index: 1"><img src="img/gradient.png" alt="A long gradient nickname above a player's head" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+      <figure class="loose" data-tilt="2.5" style="position: relative; flex: 2 1 220px; min-width: 0; margin: 64px 0 0; box-sizing: border-box; background: #fbf4e4; padding: 12px 12px 14px; transform: rotate(2.5deg); z-index: 1"><img src="img/tab-list.png" alt="Customized player names in the tab list" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap-reverse; gap: 40px 72px; align-items: center">
+  <figure class="loose" data-tilt="1.5" style="position: relative; flex: 1 1 420px; min-width: 0; margin: 0; box-sizing: border-box; background: #fbf4e4; padding: 14px 14px 16px; transform: rotate(1.5deg); z-index: 1"><img src="img/viewer-only.png" alt="A nickname visible to a specific player" draggable="false" style="width: 100%; height: auto; display: block"></figure>
   <div style="flex: 1 1 380px; min-width: 0">
-    <p style="margin: 0">A Skript addon for Paper that changes nametags, tab-list names, chat names and skins. Do it for everyone, or make one player look different to just one other player.</p>
-    <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 700">
-      <a href="https://modrinth.com/plugin/skkaemok" style="display: flex; align-items: center; min-height: 44px">Modrinth</a>
-      <a href="https://www.spigotmc.org/resources/skkaemok.134313/" style="display: flex; align-items: center; min-height: 44px">SpigotMC</a>
-      <a href="https://github.com/kkaemok/Skkaemok" style="display: flex; align-items: center; min-height: 44px">GitHub</a>
+    <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.8px; text-wrap: balance">Per-viewer names and skins</h2>
+    <p style="margin: 14px 0 0">Show a different name or skin to each player.</p>
+    <pre tabindex="0" style="margin: 22px 0 0; padding: 18px 20px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere">set nick of {_target} for {_viewer} to "&lt;aqua&gt;Only Tester Sees This"</pre>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center">
+  <div style="flex: 1 1 380px; min-width: 0">
+    <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.8px; text-wrap: balance">Nicknames in commands</h2>
+    <p style="margin: 14px 0 0; max-width: 480px">Nicknames work in vanilla commands such as <code>/tp</code> and <code>/msg</code>, with Tab completion. Each player sees the names visible to them, including viewer-specific nicknames.</p>
+  </div>
+  <figure class="loose" data-tilt="-1.5" style="position: relative; flex: 1 1 420px; min-width: 0; margin: 0; box-sizing: border-box; background: #fbf4e4; padding: 14px 14px 16px; transform: rotate(-1.5deg); z-index: 1"><img src="img/msg-list.png" alt="Nickname suggestions in the Minecraft command bar" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+</section>
+
+<section style="background: #6b4226; color: #fbf4e4">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 72px">
+    <h2 style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.8px">More features</h2>
+    <div style="flex: 3 1 560px; min-width: 0; columns: 2 280px; column-gap: 48px">
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Skins</strong>Copy them from another player, or load them from a Minecraft username or an image URL.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Temporary changes</strong>They undo themselves after a set time.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Presets</strong>Save and reuse appearances, or copy one player's appearance to others.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Hidden nametags</strong>Hide a nametag from chosen players only.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Events</strong>Cancel or react to any change.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Other plugins</strong>Vanilla scoreboard teams, LuckPerms prefixes and TAB keep working.</p>
     </div>
   </div>
 </section>
 
-<section aria-label="Try a nickname" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
-  <div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end">
-    <div style="flex: 1 1 280px; min-width: 0">
-      <label for="nick" style="display: block; font-weight: 500; margin-bottom: 6px">Try it. Give him a nickname</label>
-      <input id="nick" type="text" maxlength="24" autocomplete="off" value="리뱅 Shark Knight" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 12px; border: 2px solid #3a2314; border-radius: 0; background: #fbf4e4; color: #3a2314; font-family: inherit; font-size: 17px">
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 40px; box-sizing: border-box">
+  <h2 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.8px">Quick start</h2>
+  <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-start">
+    <pre tabindex="0" aria-label="Nickname command example" style="flex: 3 1 460px; min-width: 0; box-sizing: border-box; margin: 0; padding: 24px 26px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre">command /nick [&lt;text&gt;]:
+    trigger:
+        if arg-1 is not set:
+            send "Usage: /nick &lt;name|reset&gt;" to player
+        else if arg-1 is "reset":
+            reset nick of player
+            send "Your nickname was reset." to player
+        else:
+            set nick of player to arg-1
+            if last skkaemok change result of player is "success":
+                send "You are now %plain nick of player%." to player
+            else:
+                send last skkaemok change reason of player to player</pre>
+    <div style="flex: 2 1 340px; min-width: 0">
+      <h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700">Temporary disguises</h3>
+      <pre tabindex="0" aria-label="Disguise command example" style="margin: 14px 0 0; padding: 20px 22px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre">command /disguise &lt;player&gt;:
+    trigger:
+        # Only arg-1 sees the new name,
+        # and only for one minute.
+        set nick of player for arg-1 to "&lt;gray&gt;Stranger" for 1 minute</pre>
+      <p style="margin: 18px 0 0">Names accept MiniMessage styling and legacy codes, such as <code>&amp;aKnight</code>. Click, hover and other interactive tags stay as plain text in names.</p>
+      <p style="margin: 10px 0 0">Every syntax, with examples, is on the <a href="https://github.com/kkaemok/Skkaemok/wiki/Syntax">Syntax wiki page</a> and on <a href="https://skripthub.net/docs/?addon=skkaemok">SkriptHub</a>.</p>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px">
-              <button type="button" data-look="Gradient" aria-pressed="true" style="height: 48px; padding: 0 16px; border-radius: 0; border: 2px solid #3a2314; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: #3a2314; color: #fbf4e4">Gradient</button>
-        <button type="button" data-look="Aqua" aria-pressed="false" style="height: 48px; padding: 0 16px; border-radius: 0; border: 2px solid #3a2314; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: #fbf4e4; color: #3a2314">Aqua</button>
-        <button type="button" data-look="White" aria-pressed="false" style="height: 48px; padding: 0 16px; border-radius: 0; border: 2px solid #3a2314; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: #fbf4e4; color: #3a2314">White</button>
-        <button type="button" data-look="Hidden" aria-pressed="false" style="height: 48px; padding: 0 16px; border-radius: 0; border: 2px solid #3a2314; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: #fbf4e4; color: #3a2314">Hidden</button>
-    </div>
-  </div>
-  <div style="position: relative; margin-top: 16px; width: 100%; aspect-ratio: 8 / 3; min-height: 300px; overflow: hidden; container-type: size; background: #aac6ff">
-    <img src="img/scene.png" alt="A Minecraft player standing on a flat grass world" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
-    <div id="tag" style="position: absolute; left: 0; right: 0; top: 19%; display: flex; justify-content: center">
-        <span style="transform: translateY(-50%); background: rgba(40, 46, 62, 0.62); padding: 0.12em 0.3em 0.2em; font-family: Monocraft, 'IBM Plex Sans KR', monospace; font-size: 6.4cqh; line-height: 1.15; white-space: pre"><span id="tag-text" style="background-image: linear-gradient(90deg, #ff6a5c, #ffd75e 50%, #6fe3ff); -webkit-background-clip: text; background-clip: text; color: transparent">리뱅 Shark Knight</span></span>
-      </div>
-    
   </div>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 88px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 24px">
-  <figure style="flex: 1 1 320px; min-width: 0; margin: 0"><img src="img/viewer-only.png" alt="A player whose nametag reads Only Tester Sees This" style="width: 100%; height: auto; display: block"><figcaption style="margin-top: 10px">A name only one player can see</figcaption></figure>
-  <figure style="flex: 1 1 320px; min-width: 0; margin: 0"><img src="img/tab-list.png" alt="The tab list showing coloured and Korean nicknames" style="width: 100%; height: auto; display: block"><figcaption style="margin-top: 10px">Nicknames in the tab list</figcaption></figure>
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 104px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-start">
+  <div style="flex: 2 1 320px; min-width: 0; box-sizing: border-box; background: #d9bd91; padding: 30px 32px 34px; transform: rotate(-1deg)">
+    <h2 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 700">Requirements</h2>
+    <dl style="margin: 16px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px">
+      <dt style="font-weight: 700">Paper</dt><dd style="margin: 0">1.21.5 or later</dd>
+      <dt style="font-weight: 700">Java</dt><dd style="margin: 0">21 or newer</dd>
+      <dt style="font-weight: 700"><a href="https://modrinth.com/plugin/skript">Skript</a></dt><dd style="margin: 0">2.17.1 or later</dd>
+      <dt style="font-weight: 700"><a href="https://modrinth.com/plugin/packetevents">PacketEvents</a></dt><dd style="margin: 0">2.14.0 or later</dd>
+    </dl>
+    <p style="margin: 16px 0 0">LuckPerms and TAB are optional.</p>
+  </div>
+  <div style="flex: 3 1 460px; min-width: 0; box-sizing: border-box; margin-top: 28px; background: #fbf4e4; padding: 32px 36px 36px; transform: rotate(0.7deg)">
+    <h2 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 700">Installation</h2>
+    <ol style="margin: 14px 0 0; padding-left: 22px">
+      <li style="padding: 3px 0">Install Skript.</li>
+      <li style="padding: 3px 0">Put the Skkaemok JAR in <code>plugins/</code>.</li>
+      <li style="padding: 3px 0">Restart the server.</li>
+    </ol>
+    <p style="margin: 16px 0 0">If PacketEvents is missing, Skkaemok downloads its latest stable 2.x release. Restart once more after the download finishes. To install PacketEvents yourself, set <code style="overflow-wrap: anywhere">dependencies.packetevents.auto-download: false</code> in <code>config.yml</code>. Do this when you run several servers, so each one has the same tested version.</p>
+    <p style="margin: 12px 0 0">On a Velocity or BungeeCord network, install Skkaemok on each Paper server. Each server keeps its own saved names, so give each one its own plugin folder. See <a href="https://github.com/kkaemok/Skkaemok/wiki/Known-Limitations#velocity-and-bungeecord-networks">Known Limitations</a>.</p>
+  </div>
 </section>
 
 </div>
