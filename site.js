@@ -242,7 +242,7 @@ const LETTERS = {
   en: { middle: [45.5, 44.5], en: [45.5, 44.5, 1], ko: [17, 16, 0.86] },
 };
 async function swapLetters(link, lang) {
-  const from = lang === 'ko' ? 'en' : 'ko', time = 700;
+  const from = lang === 'ko' ? 'en' : 'ko', time = 450;
   const front = link.querySelector(`[data-letter="${lang}"]`), back = link.querySelector(`[data-letter="${from}"]`);
   front.before(back);
   for (const g of [front, back]) {
