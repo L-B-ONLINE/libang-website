@@ -134,6 +134,7 @@ function copyAttributes(from, to) {
 // Collect what differs: whole pieces of text or lettering, and plain attributes
 function compare(a, b, units, shells) {
   if (a.outerHTML === b.outerHTML) return;
+  if (a.matches('a[data-lang]')) { shells.push([b, a]); return; }
   if (a.matches('svg')) { units.push({ el: a, to: b, art: true }); return; }
   const as = kids(a), bs = kids(b);
   if (hasText(a) || hasText(b) || as.length !== bs.length) {
@@ -233,9 +234,31 @@ async function flipUnit(unit, wait, words) {
   now.join();
 }
 
+// The language icon: 가 slides out from the A, then comes back in front of it
+// (or behind it), so the language being read is always the one on top
+async function swapLetters(link, lang) {
+  const ga = link.querySelector('[data-letter="ko"]'), a = link.querySelector('[data-letter="en"]');
+  for (const g of [ga, a]) { g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center'; }
+  const away = 'translate(-13px, -13px) rotate(-14deg)', size = lang === 'ko' ? 1.18 : 0.8;
+  const out = ga.animate([{ transform: 'none' }, { transform: `${away} scale(${size})` }],
+    { duration: 240, easing: 'cubic-bezier(0.3, 0, 0.3, 1)', fill: 'forwards' });
+  await pause(240);
+  if (lang === 'ko') ga.before(a); else ga.after(a);
+  ga.animate([{ transform: `${away} scale(${size})` }, { transform: 'none' }],
+    { duration: 380, easing: lang === 'ko' ? 'cubic-bezier(0.3, 1.5, 0.5, 1)' : 'cubic-bezier(0.3, 0, 0.2, 1)' });
+  out.cancel();
+  // the A gives a little when 가 lands
+  a.animate([{ transform: 'none' }, { transform: 'translate(3px, 3px) rotate(5deg)', offset: 0.45 }, { transform: 'none' }],
+    { duration: 420, easing: 'ease-out' });
+  await pause(420);
+  for (const g of [ga, a]) g.removeAttribute('style');
+}
+
 async function flipTo(url, push) {
   flipping = true;
   const root = document.documentElement;
+  const next = root.lang === 'ko' ? 'en' : 'ko';
+  const icons = [...document.querySelectorAll('a[data-lang]')].map((link) => swapLetters(link, next));
   try {
     const { doc, url: landed } = await getPage(url);
     const units = [], shells = [];
@@ -258,11 +281,11 @@ async function flipTo(url, push) {
     for (const unit of units) if (!seen.includes(unit)) put(unit);
     if (anchor) scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
 
-    await Promise.all(seen.map((unit) => {
+    await Promise.all([...icons, ...seen.map((unit) => {
       const box = unit.el.getBoundingClientRect();
       const wait = 180 * Math.max(0, box.left) / innerWidth + 260 * Math.max(0, box.top) / innerHeight;
       return flipUnit(unit, wait, wordy && unit.el.textContent.length > 40);
-    }));
+    })]);
   } catch {
     location.href = url;
     return;
@@ -281,8 +304,6 @@ for (const link of document.querySelectorAll('a[data-lang]')) {
     if (calm.matches || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (flipping) return;
-    link.firstElementChild.animate([{ transform: 'perspective(200px) rotateX(0deg)' }, { transform: 'perspective(200px) rotateX(360deg)' }],
-      { duration: 600, easing: 'ease-in-out' });
     flipTo(link.href, true);
   });
 }
