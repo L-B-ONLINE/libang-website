@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skkaemok, L.B ONLINE</title>
+<meta name="description" content="A Skript addon for Paper that changes nametags, chat names and skins. Try it in your browser.">
+<meta property="og:title" content="Skkaemok, L.B ONLINE">
+<meta property="og:description" content="A Skript addon for Paper that changes nametags, chat names and skins. Try it in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Monocraft;src:url(fonts/monocraft.ttf)}
+body{margin:0;background:#eadbc0}
+a{color:#3a2314}a:hover{color:#8a4b20}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8a4b20;outline-offset:3px}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #3a2314; background: #eadbc0; font-size: 17px; line-height: 1.55">
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 0 28px; align-items: center; font-weight: 500">
+  <a href="./" aria-label="L.B ONLINE home" style="display: flex; align-items: center; min-height: 44px; margin-right: auto">
+    <svg viewBox="0 0 186 100" aria-hidden="true" style="display: block; width: 56px; height: 30px"><path fill="#3a2314" fill-rule="evenodd" d="M0 0h24v76h42v24H0z M110 0h64v12h12v30h-12v14h12v32h-12v12h-64z M134 22v18h26v-18z M134 60v18h26v-18z"></path><path fill="#c07a3a" d="M76 76h24v24h-24z"></path></svg>
+  </a>
+  <a href="./" style="display: flex; align-items: center; min-height: 44px; text-decoration: none">Home</a>
+</header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end">
+  <h1 style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: clamp(52px, 8vw, 104px); line-height: 0.95; font-weight: 700; letter-spacing: -0.035em">Skkaemok</h1>
+  <div style="flex: 1 1 380px; min-width: 0">
+    <p style="margin: 0">A Skript addon for Paper that changes nametags, tab-list names, chat names and skins. Do it for everyone, or make one player look different to just one other player.</p>
+    <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 700">
+      <a href="https://modrinth.com/plugin/skkaemok" style="display: flex; align-items: center; min-height: 44px">Modrinth</a>
+      <a href="https://www.spigotmc.org/resources/skkaemok.134313/" style="display: flex; align-items: center; min-height: 44px">SpigotMC</a>
+      <a href="https://github.com/kkaemok/Skkaemok" style="display: flex; align-items: center; min-height: 44px">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Try a nickname" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+  <div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end">
+    <div style="flex: 1 1 280px; min-width: 0">
+      <label for="nick" style="display: block; font-weight: 500; margin-bottom: 6px">Try it. Give him a nickname</label>
+      <input id="nick" type="text" maxlength="24" autocomplete="off" value="리뱅 Shark Knight" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 12px; border: 2px solid #3a2314; border-radius: 0; background: #fbf4e4; color: #3a2314; font-family: inherit; font-size: 17px">
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <button type="button" data-look="Gradient" aria-pressed="true" style="height: 48px; padding: 0 16px; border-radius: 0; border: 2px solid #3a2314; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: #3a2314; color: #fbf4e4">Gradient</button>
+        <button type="button" data-look="Aqua" aria-pressed="false" style="height: 48px; padding: 0 16px; border-radius: 0; border: 2px solid #3a2314; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: #fbf4e4; color: #3a2314">Aqua</button>
+        <button type="button" data-look="White" aria-pressed="false" style="height: 48px; padding: 0 16px; border-radius: 0; border: 2px solid #3a2314; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: #fbf4e4; color: #3a2314">White</button>
+        <button type="button" data-look="Hidden" aria-pressed="false" style="height: 48px; padding: 0 16px; border-radius: 0; border: 2px solid #3a2314; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; background: #fbf4e4; color: #3a2314">Hidden</button>
+    </div>
+  </div>
+  <div style="position: relative; margin-top: 16px; width: 100%; aspect-ratio: 8 / 3; min-height: 300px; overflow: hidden; container-type: size; background: #aac6ff">
+    <img src="img/scene.png" alt="A Minecraft player standing on a flat grass world" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+    <div id="tag" style="position: absolute; left: 0; right: 0; top: 19%; display: flex; justify-content: center">
+        <span style="transform: translateY(-50%); background: rgba(40, 46, 62, 0.62); padding: 0.12em 0.3em 0.2em; font-family: Monocraft, 'IBM Plex Sans KR', monospace; font-size: 6.4cqh; line-height: 1.15; white-space: pre"><span id="tag-text" style="background-image: linear-gradient(90deg, #ff6a5c, #ffd75e 50%, #6fe3ff); -webkit-background-clip: text; background-clip: text; color: transparent">리뱅 Shark Knight</span></span>
+      </div>
+    
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 88px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 24px">
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0"><img src="img/viewer-only.png" alt="A player whose nametag reads Only Tester Sees This" style="width: 100%; height: auto; display: block"><figcaption style="margin-top: 10px">A name only one player can see</figcaption></figure>
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0"><img src="img/tab-list.png" alt="The tab list showing coloured and Korean nicknames" style="width: 100%; height: auto; display: block"><figcaption style="margin-top: 10px">Nicknames in the tab list</figcaption></figure>
+</section>
+
+</div>
+<script src="site.js"></script>
+</body>
+</html>
