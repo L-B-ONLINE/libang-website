@@ -234,24 +234,33 @@ async function flipUnit(unit, wait, words) {
   now.join();
 }
 
-// The language icon: 가 slides out from the A, then comes back in front of it
-// (or behind it), so the language being read is always the one on top
+// The language icon: 가 and A trade places as if they were riding a carousel.
+// Going to Korean, 가 swings past in front while A goes round the back; going
+// to English they carry on round the same way, so 가 is the one behind.
+const LETTERS = {
+  ko: { middle: [23.5, 20], en: [23.5, 20, 1], ko: [45.5, 47.5, 0.86] },
+  en: { middle: [45.5, 44.5], en: [45.5, 44.5, 1], ko: [17, 16, 0.86] },
+};
 async function swapLetters(link, lang) {
-  const ga = link.querySelector('[data-letter="ko"]'), a = link.querySelector('[data-letter="en"]');
-  for (const g of [ga, a]) { g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center'; }
-  const away = 'translate(-13px, -13px) rotate(-14deg)', size = lang === 'ko' ? 1.18 : 0.8;
-  const out = ga.animate([{ transform: 'none' }, { transform: `${away} scale(${size})` }],
-    { duration: 240, easing: 'cubic-bezier(0.3, 0, 0.3, 1)', fill: 'forwards' });
-  await pause(240);
-  if (lang === 'ko') ga.before(a); else ga.after(a);
-  ga.animate([{ transform: `${away} scale(${size})` }, { transform: 'none' }],
-    { duration: 380, easing: lang === 'ko' ? 'cubic-bezier(0.3, 1.5, 0.5, 1)' : 'cubic-bezier(0.3, 0, 0.2, 1)' });
-  out.cancel();
-  // the A gives a little when 가 lands
-  a.animate([{ transform: 'none' }, { transform: 'translate(3px, 3px) rotate(5deg)', offset: 0.45 }, { transform: 'none' }],
-    { duration: 420, easing: 'ease-out' });
-  await pause(420);
-  for (const g of [ga, a]) g.removeAttribute('style');
+  const from = lang === 'ko' ? 'en' : 'ko', time = 700;
+  const front = link.querySelector(`[data-letter="${lang}"]`), back = link.querySelector(`[data-letter="${from}"]`);
+  front.before(back);
+  for (const g of [front, back]) {
+    const { middle: [mx, my], [from]: a, [lang]: b } = LETTERS[g.dataset.letter];
+    const near = g === front ? 1 : -1;
+    const place = (x, y, s) => `translate(${x}px, ${y}px) scale(${s}) translate(${-mx}px, ${-my}px)`;
+    const frames = [];
+    for (let i = 0; i <= 30; i++) {
+      const turn = (i / 30) * (i / 30) * (3 - 2 * (i / 30)) * Math.PI;
+      const along = (1 - Math.cos(turn)) / 2, depth = Math.sin(turn) * near;
+      const at = (n) => a[n] + (b[n] - a[n]) * along;
+      frames.push({ transform: place(at(0) - depth * 5, at(1) + depth * 5, at(2) + depth * 0.24) });
+    }
+    if (lang === 'ko') g.setAttribute('transform', `translate(${b[0]} ${b[1]}) scale(${b[2]}) translate(${-mx} ${-my})`);
+    else g.removeAttribute('transform');
+    g.animate(frames, { duration: time });
+  }
+  await pause(time);
 }
 
 async function flipTo(url, push) {
