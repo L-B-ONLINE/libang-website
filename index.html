@@ -24,7 +24,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8a4b20;outline-offset:3p
 <style>[hidden]{display:none!important}</style>
 </head>
 <body>
-<div id="top" style="font-family: 'Nunito Sans', 'IBM Plex Sans KR', system-ui, sans-serif; color: #3a2314; background: #eadbc0; font-size: 17px; line-height: 1.55; overflow-x: clip">
+<div id="top" style="position: relative; z-index: 0; font-family: 'Nunito Sans', 'IBM Plex Sans KR', system-ui, sans-serif; color: #3a2314; background: #eadbc0; font-size: 17px; line-height: 1.55; overflow-x: clip">
 
 <div id="bar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 100000; background: #cdb084; clip-path: polygon(0 0, 100% 0, 100% 64px, 83% 70px, 64% 65px, 41% 71px, 22% 65px, 9% 70px, 0 65px); height: 72px; transition: transform 0.28s ease-out, visibility 0.28s; transform: translateY(-100%); visibility: hidden">
   <div style="height: 68px; background: #fbf4e4; clip-path: polygon(0 0, 100% 0, 100% 61px, 83% 66px, 64% 62px, 41% 67px, 22% 62px, 9% 66px, 0 62px)">
@@ -32,7 +32,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8a4b20;outline-offset:3p
     <a href="#top" aria-label="L.B ONLINE, back to top" style="display: flex; align-items: center; min-height: 44px; text-decoration: none; margin-right: auto"><svg viewBox="2 0 194 114" aria-hidden="true" style="display: block; width: clamp(40px, 13vw, 68px); height: auto"><path fill="#4a2c1a" fill-rule="evenodd" d="M6 8 33 5 36 82 70 78 73 104 9 109z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M80 84 103 80 107 104 83 108z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M118 10 160 4 180 15 185 36 173 52 190 67 189 92 170 107 122 110zM142 28 158 25 161 38 143 43zM144 63 164 60 166 82 146 87z"></path></svg></a>
     <a href="#team" style="display: flex; align-items: center; min-height: 44px; text-decoration: none">Team</a>
     <a href="#work" style="display: flex; align-items: center; min-height: 44px; text-decoration: none">What we make</a>
-    <a href="ko.html" lang="ko" hreflang="ko" style="display: flex; align-items: center; min-height: 44px; text-decoration: none">한국어</a>
+    <a href="ko.html" hreflang="ko" aria-label="한국어로 보기" title="한국어로 보기" style="display: flex; align-items: center; min-height: 44px; text-decoration: none; min-width: 44px; justify-content: center"><svg viewBox="0 0 24 24" aria-hidden="true" style="display: block; width: 27px; height: 27px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"></circle><path d="M2.5 12h19M12 2.5c3 2.8 4.3 6 4.3 9.500s-1.300 6.700-4.300 9.500c-3-2.800-4.300-6-4.300-9.500s1.300-6.700 4.300-9.500z"></path></svg></a>
     <a href="https://discord.libang.online" aria-label="Discord" style="display: flex; align-items: center; justify-content: center; height: 44px; flex: none; width: 40px"><img src="img/discord.svg" alt="" width="64" height="48" style="display: block; width: 30px; height: auto"></a>
   </nav>
   </div>
@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8a4b20;outline-offset:3p
   <nav style="display: flex; flex-wrap: wrap; gap: 0 clamp(12px, 3.4vw, 28px); font-size: clamp(14px, 4.2vw, 17px); font-weight: 500; white-space: nowrap">
     <a href="#team" style="display: flex; align-items: center; min-height: 44px; text-decoration: none">Team</a>
     <a href="#work" style="display: flex; align-items: center; min-height: 44px; text-decoration: none">What we make</a>
-    <a href="ko.html" lang="ko" hreflang="ko" style="display: flex; align-items: center; min-height: 44px; text-decoration: none; margin-left: auto">한국어</a>
+    <a href="ko.html" hreflang="ko" aria-label="한국어로 보기" title="한국어로 보기" style="display: flex; align-items: center; min-height: 44px; text-decoration: none; margin-left: auto; min-width: 44px; justify-content: center"><svg viewBox="0 0 24 24" aria-hidden="true" style="display: block; width: 27px; height: 27px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"></circle><path d="M2.5 12h19M12 2.5c3 2.8 4.3 6 4.3 9.500s-1.300 6.700-4.300 9.500c-3-2.800-4.300-6-4.300-9.500s1.300-6.700 4.300-9.500z"></path></svg></a>
     <a href="https://discord.libang.online" aria-label="Discord" style="display: flex; align-items: center; min-height: 44px; text-decoration: none; min-width: 44px; justify-content: center"><img src="img/discord.svg" alt="" width="64" height="48" style="display: block; width: 28px; height: auto"></a>
   </nav>
 </header>
@@ -71,7 +71,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #8a4b20;outline-offset:3p
   </div>
 </section>
 
-<section id="team" style="background: #d9bd91">
+<section id="team" style="position: relative">
+  <div aria-hidden="true" style="position: absolute; top: -9px; right: 0; bottom: -21px; left: 0; z-index: -1; background: #c4a273; clip-path: polygon(0% 29px, 16.5% 2px, 28.0% 26px, 47.1% 6px, 56.9% 25px, 73.9% 2px, 82.1% 29px, 100% 2px, 100% calc(100% - 5px), 83.8% calc(100% - 29px), 73.5% calc(100% - 4px), 61.6% calc(100% - 26px), 38.7% calc(100% - 0px), 32.5% calc(100% - 18px), 15.6% calc(100% - 4px), 0% calc(100% - 27px))"></div>
+  <div aria-hidden="true" style="position: absolute; top: -15px; right: 0; bottom: -15px; left: 0; z-index: -1; background: #d9bd91; clip-path: polygon(0% 29px, 16.5% 2px, 28.0% 26px, 47.1% 6px, 56.9% 25px, 73.9% 2px, 82.1% 29px, 100% 2px, 100% calc(100% - 5px), 83.8% calc(100% - 29px), 73.5% calc(100% - 4px), 61.6% calc(100% - 26px), 38.7% calc(100% - 0px), 32.5% calc(100% - 18px), 15.6% calc(100% - 4px), 0% calc(100% - 27px))"></div>
   <div style="max-width: 1240px; margin: 0 auto; padding: 84px 24px 96px; box-sizing: border-box">
     <div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
       <div style="flex: 1 1 340px; min-width: 0">
@@ -160,14 +162,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #8a4b20;outline-offset:3p
   </div>
 </section>
 
-<footer class="on-dark" style="background: #3a2314; color: #fbf4e4">
+<footer class="on-dark" style="position: relative; color: #fbf4e4">
+  <div aria-hidden="true" style="position: absolute; top: -15px; right: 0; bottom: 0; left: 0; z-index: -1; background: #3a2314; clip-path: polygon(0% 6px, 10.1% 19px, 32.1% 4px, 40.1% 17px, 52.9% 0px, 68.5% 23px, 84.6% 4px, 100% 27px, 100% calc(100% - 0px), 0% calc(100% - 0px))"></div>
   <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 32px; box-sizing: border-box">
     <div style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: center">
       <div style="flex: 1 1 380px; min-width: 0">
         <h2 style="margin: 0; font-size: 45.8px; line-height: 1.02; font-weight: 400; font-family: Galindo, 'Nunito Sans', 'IBM Plex Sans KR', sans-serif">Come say hi</h2>
         <p style="margin: 12px 0 0; max-width: 480px; color: #ead9bd">We're all on Discord, whether you want to play, found a bug, or want to build with us.</p>
       </div>
-      <a href="https://discord.libang.online" style="display: flex; align-items: center; height: 58px; gap: 12px; padding: 0 28px; background: #e3b27c; color: #3a2314; font-weight: 700; font-size: 19px; text-decoration: none; transform: rotate(-2deg)"><img src="img/discord.svg" alt="" width="64" height="48" style="display: block; width: 30px; height: auto">Join the Discord</a>
+      <div class="loose" data-tilt="-2.5" style="position: relative; flex: none; box-sizing: border-box; color: #3a2314; padding: 26px 34px 24px; transform: rotate(-2.5deg); z-index: 1">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(6px 3px, 37% 0px, 67% 11px, calc(100% - 9px) 2px, calc(100% - 2px) 52%, calc(100% - 3px) calc(100% - 3px), 58% calc(100% - 4px), 33% calc(100% - 4px), 7px calc(100% - 1px), 1px 48%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: -17px; left: calc(45% - 46px); width: 92px; height: 28px; background: rgba(227, 178, 124, 0.9); clip-path: polygon(1px 100%, 5px 80%, 1px 60%, 6px 40%, 1px 20%, 6px 0%, calc(100% - 1px) 0%, calc(100% - 6px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 5px) 100%); transform: rotate(-1.0deg)"></span></div>
+        <a href="https://discord.libang.online" style="position: relative; display: flex; align-items: center; gap: 14px; min-height: 44px; color: #3a2314; font-weight: 700; font-size: 20px"><img src="img/discord.svg" alt="" width="64" height="48" style="display: block; width: 38px; height: auto">Join the Discord</a>
+      </div>
     </div>
     <div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; font-size: 15px">
       <span style="margin-right: auto; color: #ead9bd">Not affiliated with Mojang or Microsoft.</span>
