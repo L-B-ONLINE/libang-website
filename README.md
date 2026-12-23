@@ -6,6 +6,7 @@ It's a static site with no build step. Cloudflare Pages (project `lb-online`) se
 
 - `index.html`, `ko.html`: home page
 - `team.html`: everyone on the team
+- `glyph.html`: the Glyph plugin
 - `eclipse.html`, `dongwon.html`, `reability.html`: server pages
 - `skkaemok.html`: Skkaemok page, text from Modrinth
 - `ko-*.html`: Korean versions
