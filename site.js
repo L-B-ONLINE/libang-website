@@ -134,6 +134,7 @@ function copyAttributes(from, to) {
 // Collect what differs: whole pieces of text or lettering, and plain attributes
 function compare(a, b, units, shells) {
   if (a.outerHTML === b.outerHTML) return;
+  if (a.matches('[data-shuffle]')) return;
   if (a.matches('a[data-lang]')) { shells.push([b, a]); return; }
   if (a.matches('svg')) { units.push({ el: a, to: b, art: true }); return; }
   const as = kids(a), bs = kids(b);
@@ -321,3 +322,37 @@ addEventListener('popstate', () => {
   if (calm.matches) location.reload();
   else flipTo(location.href, false);
 });
+
+// ReAbility: the hand of cards shuffles itself every few seconds. The front
+// card is pulled out, slipped in at the back, and the next one comes forward.
+for (const hand of document.querySelectorAll('[data-shuffle]')) {
+  const PLACES = {
+    left: { card: [-52, 8, -21], mark: [-20, -34, 0.62] },
+    right: { card: [54, 10, 19], mark: [20, -34, 0.62] },
+    front: { card: [0, -10, -2], mark: [0, 0, 1] },
+  };
+  const cardAt = ([x, y, turn]) => `translate(${x}px, ${y}px) translate(150px, 150px) rotate(${turn}deg) translate(-150px, -150px)`;
+  const markAt = ([x, y, size]) => `translate(${x + 150 * (1 - size)}px, ${y + 150 * (1 - size)}px) scale(${size})`;
+  let [left, right, top] = hand.querySelectorAll('[data-card]');
+  let seen = false;
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }).observe(hand);
+
+  const move = (card, from, to, via) => {
+    const time = { duration: 900, easing: via ? 'linear' : 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'both' };
+    const frames = [{ transform: cardAt(PLACES[from].card), easing: 'cubic-bezier(0.3, 0, 0.3, 1)' }, { transform: cardAt(PLACES[to].card) }];
+    if (via) frames.splice(1, 0, { transform: cardAt(via), offset: 0.45, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
+    const mark = card.querySelector('[data-mark]');
+    for (const [el, steps] of [[card, frames], [mark, [{ transform: markAt(PLACES[from].mark) }, { transform: markAt(PLACES[to].mark) }]]]) {
+      for (const old of el.getAnimations()) old.cancel();
+      el.animate(steps, time);
+    }
+  };
+  setInterval(() => {
+    if (!seen || document.hidden || flipping || calm.matches) return;
+    move(top, 'front', 'right', [104, -26, 27]);
+    move(right, 'right', 'left');
+    move(left, 'left', 'front');
+    [left, right, top] = [right, top, left];
+    setTimeout(() => { hand.prepend(right, left); }, 400);
+  }, 3200);
+}
