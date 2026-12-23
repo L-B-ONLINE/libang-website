@@ -134,7 +134,7 @@ function copyAttributes(from, to) {
 // Collect what differs: whole pieces of text or lettering, and plain attributes
 function compare(a, b, units, shells) {
   if (a.outerHTML === b.outerHTML) return;
-  if (a.matches('[data-shuffle]')) return;
+  if (a.matches('[data-shuffle], [data-eclipse]')) return;
   if (a.matches('a[data-lang]')) { shells.push([b, a]); return; }
   if (a.matches('svg')) { units.push({ el: a, to: b, art: true }); return; }
   const as = kids(a), bs = kids(b);
@@ -355,4 +355,37 @@ for (const hand of document.querySelectorAll('[data-shuffle]')) {
     [left, right, top] = [right, top, left];
     setTimeout(() => { hand.prepend(right, left); }, 400);
   }, 3200);
+}
+
+// Eclipse: the moon crosses the sun as you scroll. Halfway there it sits dead
+// centre, the sun is a thin ring, and the rays stretch out.
+for (const sky of document.querySelectorAll('[data-eclipse]')) {
+  const moon = sky.querySelector('[data-moon]'), rays = sky.querySelector('[data-rays]');
+  rays.style.transformOrigin = '150px 150px';
+  let shown = null, frame = 0;
+  const wanted = () => {
+    const box = sky.getBoundingClientRect();
+    const middle = box.top + box.height / 2;
+    const start = Math.min(middle + scrollY, innerHeight * 0.8), end = Math.min(150, start - 170);
+    return Math.min(1, Math.max(0, (start - middle) / (start - end)));
+  };
+  const draw = () => {
+    frame = 0;
+    if (calm.matches) { moon.style.transform = rays.style.transform = ''; shown = null; return; }
+    const goal = wanted();
+    if (shown === null) shown = 0.3;
+    shown += (goal - shown) * 0.16;
+    if (Math.abs(goal - shown) < 0.001) shown = goal;
+    // -1 is just arriving, 0 is dead centre, 1 is leaving
+    const along = (shown - 0.5) * 2;
+    moon.style.transform = `translate(${-16 - along * 64}px, ${8 + along * 34}px)`;
+    const total = Math.max(0, 1 - Math.abs(along) * 1.7);
+    rays.style.transform = `rotate(${along * 14}deg) scale(${1 + total * total * 0.16})`;
+    if (shown !== goal) frame = requestAnimationFrame(draw);
+  };
+  const wake = () => { if (!frame) frame = requestAnimationFrame(draw); };
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', wake);
+  calm.addEventListener('change', wake);
+  wake();
 }
