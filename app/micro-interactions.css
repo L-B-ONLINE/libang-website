@@ -1,7 +1,0 @@
-:is(.copy-address,.btn,.publish,.post-actions button,.guide-edit,.login-primary,.oauth-buttons button,.admin-actions button,.account-trigger):active{translate:0 1px}
-@keyframes menu-in{from{opacity:0;translate:0 -3px}to{opacity:1;translate:0 0}}
-@keyframes pen-tilt{0%,100%{transform:rotate(0)}40%{transform:rotate(-12deg)}70%{transform:rotate(4deg)}}
-.composer-overlay[data-state=open]{animation:shade-in .18s ease-out both}.composer-overlay[data-state=closed]{animation:shade-out .16s ease-in both}.composer[data-state=open]{animation:sheet-in .23s cubic-bezier(.2,.8,.2,1) both}.composer[data-state=closed]{animation:sheet-out .16s ease-in both}
-@keyframes shade-in{from{opacity:0}to{opacity:1}}@keyframes shade-out{from{opacity:1}to{opacity:0}}@keyframes sheet-in{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}@keyframes sheet-out{from{transform:translate(-50%,0)}to{transform:translate(-50%,100%)}}
-.world-caption{animation:caption-in .2s ease-out both}@keyframes caption-in{from{opacity:.25;translate:0 3px}to{opacity:1;translate:0 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}

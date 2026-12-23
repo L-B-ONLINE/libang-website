@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skkaemok, L.B ONLINE</title>
+<meta name="description" content="A Skript addon for Paper that changes nametags, chat names and skins.">
+<meta property="og:title" content="Skkaemok, L.B ONLINE">
+<meta property="og:description" content="A Skript addon for Paper that changes nametags, chat names and skins.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="L.B ONLINE">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://www.libang.online/skkaemok">
+<meta property="og:url" content="https://www.libang.online/skkaemok">
+<meta property="og:image" content="https://www.libang.online/img/og-skkaemok.png?v=afabf215">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skkaemok, L.B ONLINE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c07a3a">
+<link rel="alternate" hreflang="en" href="https://www.libang.online/skkaemok">
+<link rel="alternate" hreflang="ko" href="https://www.libang.online/ko-skkaemok">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Galindo&family=Black+Han+Sans&family=Nunito+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@media (max-width:720px){.word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){#bar{transition:none!important}}
+body{margin:0;background:#eadbc0}
+a{color:#3a2314}a:hover{color:#8a4b20}
+code,pre{font-family:'IBM Plex Mono',ui-monospace,monospace}
+a:focus-visible,pre:focus-visible{outline:3px solid #8a4b20;outline-offset:3px}
+@media (pointer:fine){.loose{cursor:grab}.loose:active{cursor:grabbing}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div style="position: relative; z-index: 0; font-family: 'Nunito Sans', 'IBM Plex Sans KR', system-ui, sans-serif; color: #3a2314; background: #eadbc0; font-size: 17px; line-height: 1.55; overflow-x: clip">
+
+<div id="bar" style="position: fixed; top: 0; left: 0; right: 0; z-index: 100000; background: #cdb084; clip-path: polygon(0 0, 100% 0, 100% 64px, 83% 70px, 64% 65px, 41% 71px, 22% 65px, 9% 70px, 0 65px); height: 72px; transition: transform 0.28s ease-out, visibility 0.28s; transform: translateY(-100%); visibility: hidden">
+  <div style="height: 68px; background: #fbf4e4; clip-path: polygon(0 0, 100% 0, 100% 61px, 83% 66px, 64% 62px, 41% 67px, 22% 62px, 9% 66px, 0 62px)">
+  <nav aria-label="Top bar" style="max-width: 1240px; height: 60px; margin: 0 auto; padding: 0 clamp(14px, 5vw, 24px); box-sizing: border-box; display: flex; gap: clamp(9px, 3vw, 28px); align-items: center; font-size: clamp(14px, 4vw, 16px); font-weight: 500; white-space: nowrap">
+    <a href="./" aria-label="L.B ONLINE home" style="display: flex; align-items: center; min-height: 44px; text-decoration: none; margin-right: auto"><svg viewBox="2 0 194 114" aria-hidden="true" style="display: block; width: clamp(40px, 13vw, 68px); height: auto"><path fill="#4a2c1a" fill-rule="evenodd" d="M6 8 33 5 36 82 70 78 73 104 9 109z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M80 84 103 80 107 104 83 108z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M118 10 160 4 180 15 185 36 173 52 190 67 189 92 170 107 122 110zM142 28 158 25 161 38 143 43zM144 63 164 60 166 82 146 87z"></path></svg></a>
+    <a href="./#team" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 44px; text-decoration: none"><svg viewBox="0 0 64 64" aria-hidden="true" style="display: block; flex: none; width: 28px; height: 28px"><path fill="#c07a3a" fill-rule="evenodd" d="M41 11 52 9 57 18 53 28 43 29 38 20z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M43 33 56 31 63 55 46 57z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M16 6 29 5 35 17 30 30 17 31 10 18z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M8 36 38 34 43 58 2 60z"></path></svg><span class="word">Team</span></a>
+    <a href="./#work" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 44px; text-decoration: none"><svg viewBox="0 0 64 64" aria-hidden="true" style="display: block; flex: none; width: 28px; height: 28px"><path fill="#4a2c1a" fill-rule="evenodd" d="M5 9 58 5 61 28 6 31zM13 17 32 15.500 32.500 20 13 21.500z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M6 37 59 34 58 57 3 59zM13 45 32 44 32 48.500 12 49.500z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M43 12.500 51 12 52 21 44 22z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M43 41 51 40.500 51 50 43 50.500z"></path></svg><span class="word">Servers</span></a>
+    <a href="./#plugins" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 44px; text-decoration: none"><svg viewBox="0 0 64 64" aria-hidden="true" style="display: block; flex: none; width: 28px; height: 28px"><path fill="#4a2c1a" fill-rule="evenodd" d="M6 23 21 22 36 20 48 19 49 32 56 29 62 36 61 44 54 48 49 45 50 59 34 60 35 53 30 48 23 49 20 54 21 61 7 61 6 46 13 47 18 41 17 34 12 31 6 34z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M21 17 19 11 25 4 33 3 38 9 36 15 37 23 20 25z"></path></svg><span class="word">Plugins</span></a>
+    <a data-lang href="ko-skkaemok.html" hreflang="ko" aria-label="한국어로 보기" title="한국어로 보기" style="display: flex; align-items: center; min-height: 44px; text-decoration: none; min-width: 44px; justify-content: center"><svg viewBox="0 0 64 64" aria-hidden="true" style="display: block; width: 30px; height: 30px; overflow: visible"><g data-letter="ko" fill="#4a2c1a"><path d="M3 7 24 5 25 13 19 28 9 38 3 31 11 24 14 15 4 16z"></path><path d="M28 2 36 2 36 14 43 13 44 21 36 22 35 36 28 37z"></path></g><g data-letter="en"><path fill="#c07a3a" fill-rule="evenodd" d="M41 28 50 27 63 61 54 62 51 54 40 55 37 62 28 61zM45 38 42 48 49 47z"></path></g></svg></a>
+    <a href="https://discord.libang.online" aria-label="Discord" style="display: flex; align-items: center; justify-content: center; height: 44px; flex: none; width: 40px"><img src="img/discord.svg" alt="" width="64" height="48" style="display: block; width: 30px; height: auto"></a>
+  </nav>
+  </div>
+</div>
+
+<header id="logo" style="max-width: 1240px; margin: 0 auto; padding: 14px clamp(14px, 5vw, 24px); box-sizing: border-box; display: flex; gap: clamp(9px, 3vw, 28px); align-items: center; font-size: clamp(14px, 4vw, 16px); font-weight: 500; white-space: nowrap">
+    <a href="./" aria-label="L.B ONLINE home" style="display: flex; align-items: center; min-height: 44px; text-decoration: none; margin-right: auto"><svg viewBox="2 0 194 114" aria-hidden="true" style="display: block; width: clamp(40px, 13vw, 68px); height: auto"><path fill="#4a2c1a" fill-rule="evenodd" d="M6 8 33 5 36 82 70 78 73 104 9 109z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M80 84 103 80 107 104 83 108z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M118 10 160 4 180 15 185 36 173 52 190 67 189 92 170 107 122 110zM142 28 158 25 161 38 143 43zM144 63 164 60 166 82 146 87z"></path></svg></a>
+    <a href="./#team" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 44px; text-decoration: none"><svg viewBox="0 0 64 64" aria-hidden="true" style="display: block; flex: none; width: 28px; height: 28px"><path fill="#c07a3a" fill-rule="evenodd" d="M41 11 52 9 57 18 53 28 43 29 38 20z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M43 33 56 31 63 55 46 57z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M16 6 29 5 35 17 30 30 17 31 10 18z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M8 36 38 34 43 58 2 60z"></path></svg><span class="word">Team</span></a>
+    <a href="./#work" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 44px; text-decoration: none"><svg viewBox="0 0 64 64" aria-hidden="true" style="display: block; flex: none; width: 28px; height: 28px"><path fill="#4a2c1a" fill-rule="evenodd" d="M5 9 58 5 61 28 6 31zM13 17 32 15.500 32.500 20 13 21.500z"></path><path fill="#4a2c1a" fill-rule="evenodd" d="M6 37 59 34 58 57 3 59zM13 45 32 44 32 48.500 12 49.500z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M43 12.500 51 12 52 21 44 22z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M43 41 51 40.500 51 50 43 50.500z"></path></svg><span class="word">Servers</span></a>
+    <a href="./#plugins" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 44px; text-decoration: none"><svg viewBox="0 0 64 64" aria-hidden="true" style="display: block; flex: none; width: 28px; height: 28px"><path fill="#4a2c1a" fill-rule="evenodd" d="M6 23 21 22 36 20 48 19 49 32 56 29 62 36 61 44 54 48 49 45 50 59 34 60 35 53 30 48 23 49 20 54 21 61 7 61 6 46 13 47 18 41 17 34 12 31 6 34z"></path><path fill="#c07a3a" fill-rule="evenodd" d="M21 17 19 11 25 4 33 3 38 9 36 15 37 23 20 25z"></path></svg><span class="word">Plugins</span></a>
+    <a data-lang href="ko-skkaemok.html" hreflang="ko" aria-label="한국어로 보기" title="한국어로 보기" style="display: flex; align-items: center; min-height: 44px; text-decoration: none; min-width: 44px; justify-content: center"><svg viewBox="0 0 64 64" aria-hidden="true" style="display: block; width: 30px; height: 30px; overflow: visible"><g data-letter="ko" fill="#4a2c1a"><path d="M3 7 24 5 25 13 19 28 9 38 3 31 11 24 14 15 4 16z"></path><path d="M28 2 36 2 36 14 43 13 44 21 36 22 35 36 28 37z"></path></g><g data-letter="en"><path fill="#c07a3a" fill-rule="evenodd" d="M41 28 50 27 63 61 54 62 51 54 40 55 37 62 28 61zM45 38 42 48 49 47z"></path></g></svg></a>
+    <a href="https://discord.libang.online" aria-label="Discord" style="display: flex; align-items: center; justify-content: center; height: 44px; flex: none; width: 40px"><img src="img/discord.svg" alt="" width="64" height="48" style="display: block; width: 30px; height: auto"></a>
+</header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-end">
+  <h1 style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: clamp(45.8px, 7.9vw, 109.1px); line-height: 1.02; font-weight: 400; font-family: Galindo, 'Nunito Sans', 'IBM Plex Sans KR', sans-serif">Skkaemok</h1>
+  <div style="flex: 1 1 400px; min-width: 0">
+    <p style="margin: 0; font-size: 19px">Skkaemok is a Skript addon for Paper. It changes player nametags, tab-list names, chat names and skins, for everyone or for one viewer at a time.</p>
+    <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center">
+      <a href="https://modrinth.com/plugin/skkaemok" style="display: flex; align-items: center; height: 50px; padding: 0 22px; background: #4a2c1a; color: #fbf4e4; font-weight: 700; text-decoration: none">Get it on Modrinth</a>
+      <a href="https://github.com/kkaemok/Skkaemok/wiki" style="display: flex; align-items: center; min-height: 44px; font-weight: 700">Documentation</a>
+      <a href="https://github.com/kkaemok/Skkaemok" aria-label="GitHub" title="GitHub" style="display: flex; align-items: center; min-height: 44px; width: 44px; justify-content: center"><svg viewBox="0 0 24 24" aria-hidden="true" style="display: block; width: 28px; height: 28px" fill="currentColor"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<section style="position: relative">
+  <div aria-hidden="true" style="position: absolute; top: -9px; right: 0; bottom: -9px; left: 0; z-index: -1; background: #c4a273; clip-path: polygon(0% 8px, 20% 1px, 31% 10px, 46% 0px, 67% 9px, 85% 1px, 100% 9px, 100% calc(100% - 8px), 84% calc(100% - 0px), 63% calc(100% - 7px), 47% calc(100% - 3px), 35% calc(100% - 10px), 20% calc(100% - 2px), 0% calc(100% - 7px))"></div>
+  <div aria-hidden="true" style="position: absolute; top: -6px; right: 0; bottom: -6px; left: 0; z-index: -1; background: #d9bd91; clip-path: polygon(0% 8px, 20% 1px, 31% 10px, 46% 0px, 67% 9px, 85% 1px, 100% 9px, 100% calc(100% - 8px), 84% calc(100% - 0px), 63% calc(100% - 7px), 47% calc(100% - 3px), 35% calc(100% - 10px), 20% calc(100% - 2px), 0% calc(100% - 7px))"></div>
+  <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 88px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
+    <div style="flex: 1 1 340px; min-width: 0">
+      <h2 style="margin: 0; font-size: 38.7px; line-height: 1.02; font-weight: 400; font-family: Galindo, 'Nunito Sans', 'IBM Plex Sans KR', sans-serif">Nicknames</h2>
+      <p style="margin: 14px 0 0">One line changes the nametag, chat name and tab-list name. Names can be longer than 16 characters and use gradients, colors, spaces, Korean and other Unicode text.</p>
+      <pre tabindex="0" style="margin: 22px 0 0; padding: 18px 20px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere">set nick of player to "&lt;gradient:#fe1010:#1550ee&gt;Knight of the Eclipse and the Dawn&lt;/gradient&gt;"</pre>
+    </div>
+    <div style="flex: 2 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <figure class="loose" data-tilt="-2" style="position: relative; flex: 3 1 300px; min-width: 0; margin: 0; box-sizing: border-box; padding: 14px 14px 16px; transform: rotate(-2deg); z-index: 1">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: rgba(74, 44, 26, 0.24); transform: translate(3px, 5px); clip-path: polygon(4px 4px, 26% 4px, 68% 8px, calc(100% - 7px) 10px, calc(100% - 0px) 43%, calc(100% - 1px) calc(100% - 9px), 59% calc(100% - 0px), 22% calc(100% - 4px), 0px calc(100% - 2px), 3px 57%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(4px 4px, 26% 4px, 68% 8px, calc(100% - 7px) 10px, calc(100% - 0px) 43%, calc(100% - 1px) calc(100% - 9px), 59% calc(100% - 0px), 22% calc(100% - 4px), 0px calc(100% - 2px), 3px 57%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: 0px; left: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 5px 80%, 1px 60%, 6px 40%, 0px 20%, 5px 0%, calc(100% - 0px) 0%, calc(100% - 5px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 6px) 100%); transform: rotate(-39.7deg)"></span><span style="position: absolute; top: 0px; right: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 6px 80%, 1px 60%, 5px 40%, 1px 20%, 5px 0%, calc(100% - 1px) 0%, calc(100% - 6px) 20%, calc(100% - 1px) 40%, calc(100% - 5px) 60%, calc(100% - 0px) 80%, calc(100% - 6px) 100%); transform: rotate(36.3deg)"></span></div><img src="img/gradient.png" alt="A long gradient nickname above a player's head" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+      <figure class="loose" data-tilt="2.5" style="position: relative; flex: 2 1 220px; min-width: 0; margin: 64px 0 0; box-sizing: border-box; padding: 12px 12px 14px; transform: rotate(2.5deg); z-index: 1">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: rgba(74, 44, 26, 0.24); transform: translate(3px, 5px); clip-path: polygon(2px 6px, 28% 3px, 72% 6px, calc(100% - 8px) 1px, calc(100% - 1px) 42%, calc(100% - 10px) calc(100% - 3px), 63% calc(100% - 1px), 24% calc(100% - 11px), 10px calc(100% - 6px), 5px 58%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(2px 6px, 28% 3px, 72% 6px, calc(100% - 8px) 1px, calc(100% - 1px) 42%, calc(100% - 10px) calc(100% - 3px), 63% calc(100% - 1px), 24% calc(100% - 11px), 10px calc(100% - 6px), 5px 58%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: -17px; left: calc(44% - 58px); width: 116px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(1px 100%, 6px 80%, 1px 60%, 6px 40%, 1px 20%, 5px 0%, calc(100% - 0px) 0%, calc(100% - 6px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 0px) 80%, calc(100% - 5px) 100%); transform: rotate(4.9deg)"></span></div><img src="img/tab-list.png" alt="Customized player names in the tab list" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap-reverse; gap: 40px 72px; align-items: center">
+  <figure class="loose" data-tilt="1.5" style="position: relative; flex: 1 1 420px; min-width: 0; margin: 0; box-sizing: border-box; padding: 14px 14px 16px; transform: rotate(1.5deg); z-index: 1">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: rgba(74, 44, 26, 0.24); transform: translate(3px, 5px); clip-path: polygon(1px 8px, 29% 1px, 73% 9px, calc(100% - 11px) 7px, calc(100% - 7px) 41%, calc(100% - 1px) calc(100% - 0px), 64% calc(100% - 7px), 25% calc(100% - 6px), 3px calc(100% - 9px), 5px 59%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(1px 8px, 29% 1px, 73% 9px, calc(100% - 11px) 7px, calc(100% - 7px) 41%, calc(100% - 1px) calc(100% - 0px), 64% calc(100% - 7px), 25% calc(100% - 6px), 3px calc(100% - 9px), 5px 59%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: 0px; left: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 6px 80%, 0px 60%, 6px 40%, 1px 20%, 6px 0%, calc(100% - 1px) 0%, calc(100% - 5px) 20%, calc(100% - 0px) 40%, calc(100% - 5px) 60%, calc(100% - 1px) 80%, calc(100% - 5px) 100%); transform: rotate(-32.7deg)"></span><span style="position: absolute; top: 0px; right: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(1px 100%, 6px 80%, 0px 60%, 6px 40%, 0px 20%, 5px 0%, calc(100% - 1px) 0%, calc(100% - 6px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 5px) 100%); transform: rotate(39.4deg)"></span></div><img src="img/viewer-only.png" alt="A nickname visible to a specific player" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+  <div style="flex: 1 1 380px; min-width: 0">
+    <h2 style="margin: 0; font-size: 38.7px; line-height: 1.02; font-weight: 400; text-wrap: balance; font-family: Galindo, 'Nunito Sans', 'IBM Plex Sans KR', sans-serif">Per-viewer names and skins</h2>
+    <p style="margin: 14px 0 0">Show a different name or skin to each player.</p>
+    <pre tabindex="0" style="margin: 22px 0 0; padding: 18px 20px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere">set nick of {_target} for {_viewer} to "&lt;aqua&gt;Only Tester Sees This"</pre>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center">
+  <div style="flex: 1 1 380px; min-width: 0">
+    <h2 style="margin: 0; font-size: 38.7px; line-height: 1.02; font-weight: 400; text-wrap: balance; font-family: Galindo, 'Nunito Sans', 'IBM Plex Sans KR', sans-serif">Nicknames in commands</h2>
+    <p style="margin: 14px 0 0; max-width: 480px">Nicknames work in vanilla commands such as <code>/tp</code> and <code>/msg</code>, with Tab completion. Each player sees the names visible to them, including viewer-specific nicknames.</p>
+  </div>
+  <figure class="loose" data-tilt="-1.5" style="position: relative; flex: 1 1 420px; min-width: 0; margin: 0; box-sizing: border-box; padding: 14px 14px 16px; transform: rotate(-1.5deg); z-index: 1">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: rgba(74, 44, 26, 0.24); transform: translate(3px, 5px); clip-path: polygon(4px 3px, 37% 6px, 67% 11px, calc(100% - 3px) 4px, calc(100% - 2px) 48%, calc(100% - 7px) calc(100% - 5px), 58% calc(100% - 1px), 33% calc(100% - 8px), 9px calc(100% - 1px), 2px 52%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(4px 3px, 37% 6px, 67% 11px, calc(100% - 3px) 4px, calc(100% - 2px) 48%, calc(100% - 7px) calc(100% - 5px), 58% calc(100% - 1px), 33% calc(100% - 8px), 9px calc(100% - 1px), 2px 52%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: 0px; left: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 5px 80%, 0px 60%, 5px 40%, 0px 20%, 5px 0%, calc(100% - 0px) 0%, calc(100% - 5px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 5px) 100%); transform: rotate(-33.7deg)"></span><span style="position: absolute; top: 0px; right: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 6px 80%, 1px 60%, 5px 40%, 1px 20%, 5px 0%, calc(100% - 1px) 0%, calc(100% - 6px) 20%, calc(100% - 0px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 6px) 100%); transform: rotate(36.2deg)"></span></div><img src="img/msg-list.png" alt="Nickname suggestions in the Minecraft command bar" draggable="false" style="width: 100%; height: auto; display: block"></figure>
+</section>
+
+<section style="position: relative; color: #fbf4e4">
+  <div aria-hidden="true" style="position: absolute; top: -9px; right: 0; bottom: -9px; left: 0; z-index: -1; background: #c4a273; clip-path: polygon(0% 10px, 14% 0px, 33% 7px, 47% 3px, 64% 10px, 83% 2px, 100% 10px, 100% calc(100% - 7px), 80% calc(100% - 1px), 63% calc(100% - 10px), 53% calc(100% - 3px), 31% calc(100% - 10px), 19% calc(100% - 0px), 0% calc(100% - 8px))"></div>
+  <div aria-hidden="true" style="position: absolute; top: -6px; right: 0; bottom: -6px; left: 0; z-index: -1; background: #6b4226; clip-path: polygon(0% 10px, 14% 0px, 33% 7px, 47% 3px, 64% 10px, 83% 2px, 100% 10px, 100% calc(100% - 7px), 80% calc(100% - 1px), 63% calc(100% - 10px), 53% calc(100% - 3px), 31% calc(100% - 10px), 19% calc(100% - 0px), 0% calc(100% - 8px))"></div>
+  <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 72px">
+    <h2 style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 38.7px; line-height: 1.02; font-weight: 400; font-family: Galindo, 'Nunito Sans', 'IBM Plex Sans KR', sans-serif">More features</h2>
+    <div style="flex: 3 1 560px; min-width: 0; columns: 2 280px; column-gap: 48px">
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Skins</strong>Copy them from another player, or load them from a Minecraft username or an image URL.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Temporary changes</strong>They undo themselves after a set time.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Presets</strong>Save and reuse appearances, or copy one player's appearance to others.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Hidden nametags</strong>Hide a nametag from chosen players only.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Events</strong>Cancel or react to any change.</p>
+      <p style="margin: 0 0 22px; break-inside: avoid"><strong style="display: block; font-size: 20px">Other plugins</strong>Vanilla scoreboard teams, LuckPerms prefixes and TAB keep working.</p>
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 40px; box-sizing: border-box">
+  <h2 style="margin: 0; font-size: 38.7px; line-height: 1.02; font-weight: 400; font-family: Galindo, 'Nunito Sans', 'IBM Plex Sans KR', sans-serif">Quick start</h2>
+  <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-start">
+    <pre tabindex="0" aria-label="Nickname command example" style="flex: 3 1 460px; min-width: 0; box-sizing: border-box; margin: 0; padding: 24px 26px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre">command /nick [&lt;text&gt;]:
+    trigger:
+        if arg-1 is not set:
+            send "Usage: /nick &lt;name|reset&gt;" to player
+        else if arg-1 is "reset":
+            reset nick of player
+            send "Your nickname was reset." to player
+        else:
+            set nick of player to arg-1
+            if last skkaemok change result of player is "success":
+                send "You are now %plain nick of player%." to player
+            else:
+                send last skkaemok change reason of player to player</pre>
+    <div style="flex: 2 1 340px; min-width: 0">
+      <h3 style="margin: 0; font-size: 21.1px; line-height: 1.2; font-weight: 400; font-family: Galindo, 'Nunito Sans', 'IBM Plex Sans KR', sans-serif">Temporary disguises</h3>
+      <pre tabindex="0" aria-label="Disguise command example" style="margin: 14px 0 0; padding: 20px 22px; background: #3a2314; color: #fbf4e4; font-size: 14.5px; line-height: 1.6; overflow-x: auto; white-space: pre">command /disguise &lt;player&gt;:
+    trigger:
+        # Only arg-1 sees the new name,
+        # and only for one minute.
+        set nick of player for arg-1 to "&lt;gray&gt;Stranger" for 1 minute</pre>
+      <p style="margin: 18px 0 0">Names accept MiniMessage styling and legacy codes, such as <code>&amp;aKnight</code>. Click, hover and other interactive tags stay as plain text in names.</p>
+      <p style="margin: 10px 0 0">Every syntax, with examples, is on the <a href="https://github.com/kkaemok/Skkaemok/wiki/Syntax">Syntax wiki page</a> and on <a href="https://skripthub.net/docs/?addon=skkaemok">SkriptHub</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 104px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: flex-start">
+  <div style="position: relative; z-index: 0; flex: 2 1 320px; min-width: 0; box-sizing: border-box; padding: 30px 32px 34px; transform: rotate(-1deg)">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: rgba(74, 44, 26, 0.24); transform: translate(3px, 5px); clip-path: polygon(0px 4px, 24% 4px, 68% 6px, calc(100% - 6px) 9px, calc(100% - 0px) 50%, calc(100% - 0px) calc(100% - 4px), 59% calc(100% - 4px), 20% calc(100% - 7px), 10px calc(100% - 0px), 1px 50%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #d9bd91; clip-path: polygon(0px 4px, 24% 4px, 68% 6px, calc(100% - 6px) 9px, calc(100% - 0px) 50%, calc(100% - 0px) calc(100% - 4px), 59% calc(100% - 4px), 20% calc(100% - 7px), 10px calc(100% - 0px), 1px 50%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: 0px; left: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 6px 80%, 0px 60%, 5px 40%, 1px 20%, 5px 0%, calc(100% - 1px) 0%, calc(100% - 6px) 20%, calc(100% - 0px) 40%, calc(100% - 6px) 60%, calc(100% - 0px) 80%, calc(100% - 5px) 100%); transform: rotate(-36.2deg)"></span><span style="position: absolute; top: 0px; right: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(1px 100%, 6px 80%, 0px 60%, 6px 40%, 1px 20%, 6px 0%, calc(100% - 1px) 0%, calc(100% - 5px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 1px) 80%, calc(100% - 5px) 100%); transform: rotate(36.9deg)"></span></div>
+    <h2 style="margin: 0; font-size: 28.2px; line-height: 1.1; font-weight: 400; font-family: Galindo, 'Nunito Sans', 'IBM Plex Sans KR', sans-serif">Requirements</h2>
+    <dl style="margin: 16px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px">
+      <dt style="font-weight: 700">Paper</dt><dd style="margin: 0">1.21.5 or later</dd>
+      <dt style="font-weight: 700">Java</dt><dd style="margin: 0">21 or newer</dd>
+      <dt style="font-weight: 700"><a href="https://modrinth.com/plugin/skript">Skript</a></dt><dd style="margin: 0">2.17.1 or later</dd>
+      <dt style="font-weight: 700"><a href="https://modrinth.com/plugin/packetevents">PacketEvents</a></dt><dd style="margin: 0">2.14.0 or later</dd>
+    </dl>
+    <p style="margin: 16px 0 0">LuckPerms and TAB are optional.</p>
+  </div>
+  <div style="position: relative; z-index: 0; flex: 3 1 460px; min-width: 0; box-sizing: border-box; margin-top: 28px; padding: 32px 36px 36px; transform: rotate(0.7deg)">
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: rgba(74, 44, 26, 0.24); transform: translate(3px, 5px); clip-path: polygon(5px 7px, 32% 7px, 70% 9px, calc(100% - 8px) 7px, calc(100% - 3px) 68%, calc(100% - 6px) calc(100% - 4px), 61% calc(100% - 1px), 28% calc(100% - 4px), 2px calc(100% - 3px), 6px 32%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: -6px; z-index: -1; background: #fbf4e4; clip-path: polygon(5px 7px, 32% 7px, 70% 9px, calc(100% - 8px) 7px, calc(100% - 3px) 68%, calc(100% - 6px) calc(100% - 4px), 61% calc(100% - 1px), 28% calc(100% - 4px), 2px calc(100% - 3px), 6px 32%)"></div>
+<div class="tapes" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none;"><span style="position: absolute; top: 0px; left: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(1px 100%, 6px 80%, 0px 60%, 6px 40%, 1px 20%, 5px 0%, calc(100% - 0px) 0%, calc(100% - 6px) 20%, calc(100% - 0px) 40%, calc(100% - 5px) 60%, calc(100% - 0px) 80%, calc(100% - 6px) 100%); transform: rotate(-39.3deg)"></span><span style="position: absolute; top: 0px; right: -30px; width: 92px; height: 28px; background: rgba(192, 122, 58, 0.62); clip-path: polygon(0px 100%, 6px 80%, 1px 60%, 5px 40%, 1px 20%, 6px 0%, calc(100% - 1px) 0%, calc(100% - 5px) 20%, calc(100% - 1px) 40%, calc(100% - 6px) 60%, calc(100% - 0px) 80%, calc(100% - 5px) 100%); transform: rotate(39.4deg)"></span></div>
+    <h2 style="margin: 0; font-size: 28.2px; line-height: 1.1; font-weight: 400; font-family: Galindo, 'Nunito Sans', 'IBM Plex Sans KR', sans-serif">Installation</h2>
+    <ol style="margin: 14px 0 0; padding-left: 22px">
+      <li style="padding: 3px 0">Install Skript.</li>
+      <li style="padding: 3px 0">Put the Skkaemok JAR in <code>plugins/</code>.</li>
+      <li style="padding: 3px 0">Restart the server.</li>
+    </ol>
+    <p style="margin: 16px 0 0">If PacketEvents is missing, Skkaemok downloads its latest stable 2.x release. Restart once more after the download finishes. To install PacketEvents yourself, set <code style="overflow-wrap: anywhere">dependencies.packetevents.auto-download: false</code> in <code>config.yml</code>. Do this when you run several servers, so each one has the same tested version.</p>
+    <p style="margin: 12px 0 0">On a Velocity or BungeeCord network, install Skkaemok on each Paper server. Each server keeps its own saved names, so give each one its own plugin folder. See <a href="https://github.com/kkaemok/Skkaemok/wiki/Known-Limitations#velocity-and-bungeecord-networks">Known Limitations</a>.</p>
+  </div>
+</section>
+
+</div>
+<script src="site.js?v=df5df7b2"></script>
+</body>
+</html>
