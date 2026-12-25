@@ -11,7 +11,7 @@ It's a static site with no build step. Cloudflare Pages (project `lb-online`) se
 - `skkaemok.html`: Skkaemok page, text from Modrinth
 - `ko-*.html`: Korean versions
 - `404.html`: page not found
-- `site.js`: copy button, draggable papers, top bar, language flip, card shuffle, snow (last block), eclipse
+- `site.js`: copy button, draggable papers, top bar, language flip, card shuffle, snow, back-to-top button, eclipse
 - `img/`: pictures, including the link previews (`og-*.png`)
 
 ## The old site

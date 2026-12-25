@@ -462,3 +462,43 @@ for (const sky of document.querySelectorAll('[data-eclipse]')) {
   still.addEventListener('change', toggle);
   toggle();
 }
+
+// Back to top: a scrap of paper in the corner that shows up once you scroll down
+{
+  const root = document.documentElement;
+  const style = document.createElement('style');
+  style.textContent = `
+#to-top{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:99998;width:56px;height:56px;padding:0;border:0;background:none;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(20px) rotate(9deg);transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.6,1),visibility 0s .3s}
+#to-top.on{opacity:1;visibility:visible;transform:rotate(-3deg);transition-delay:0s}
+#to-top.on:hover{transform:translateY(-4px) rotate(2deg)}
+#to-top:focus-visible{outline:3px solid #8a4b20;outline-offset:3px}
+#to-top svg{display:block;width:100%;height:100%;overflow:visible}
+@media (prefers-reduced-motion:reduce){#to-top{transition:none}}
+@media (max-width:1400px){div:has(> a[href="https://web.libang.online"]){margin-right:60px}}
+@media print{#to-top{display:none}}`;
+  document.head.append(style);
+  const button = document.createElement('button');
+  button.id = 'to-top';
+  button.type = 'button';
+  button.innerHTML = `<svg viewBox="0 0 56 56" aria-hidden="true">
+<path fill="rgba(74,44,26,.3)" d="M6 7 31 5 55 9 54 33 56 55 28 57 5 54 7 30Z"/>
+<path fill="#fbf4e4" d="M3 3 28 1 52 5 51 29 53 51 25 53 2 50 4 26Z"/>
+<path fill="#4a2c1a" d="M8 8 28 6 47 9 46 29 48 46 26 48 7 45 9 26Z"/>
+<path fill="#fbf4e4" d="M27 13 40 27 35 31 30.5 26.5 31 41 24.5 41.5 24 27 19 32 14 27.5Z"/></svg>`;
+  const name = () => {
+    const text = root.lang === 'ko' ? '맨 위로' : 'Back to top';
+    button.title = text;
+    button.setAttribute('aria-label', text);
+  };
+  name();
+  new MutationObserver(name).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  button.addEventListener('click', () => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' });
+  });
+  const check = () => button.classList.toggle('on', scrollY > innerHeight * 0.6);
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
+  root.append(button);
+  check();
+}
