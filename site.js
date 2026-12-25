@@ -389,3 +389,76 @@ for (const sky of document.querySelectorAll('[data-eclipse]')) {
   calm.addEventListener('change', wake);
   wake();
 }
+
+// Snow: little cut-paper flakes that fall in front of the page and never catch clicks
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:99999;pointer-events:none';
+  const pen = canvas.getContext('2d');
+  const between = (a, b) => a + Math.random() * (b - a);
+  let wide = 0, tall = 0, flakes = [], frame = 0, last = 0;
+
+  const makeFlake = (y) => {
+    const size = between(2.5, 6.5);
+    const corners = size > 4.5 ? 6 : 5;
+    const shape = new Path2D();
+    for (let i = 0; i < corners; i++) {
+      const turn = (i / corners) * Math.PI * 2 + between(-0.2, 0.2);
+      const reach = size * between(0.75, 1.1);
+      shape.lineTo(Math.cos(turn) * reach, Math.sin(turn) * reach);
+    }
+    shape.closePath();
+    return {
+      shape, y, x: between(0, wide), speed: 14 + size * between(5, 8),
+      sway: between(6, 20), pace: between(0.4, 1), phase: between(0, 6.3),
+      turn: between(0, 6.3), spin: between(-0.8, 0.8),
+    };
+  };
+  const fit = () => {
+    const sharp = Math.min(devicePixelRatio || 1, 2);
+    const before = wide;
+    wide = innerWidth;
+    tall = innerHeight;
+    canvas.width = wide * sharp;
+    canvas.height = tall * sharp;
+    pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+    const count = Math.round(Math.min(80, Math.max(26, (wide * tall) / 17000)));
+    if (before) for (const f of flakes) f.x *= wide / before;
+    while (flakes.length < count) flakes.push(makeFlake(between(-10, tall)));
+    flakes.length = count;
+  };
+  const draw = (now) => {
+    const step = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    pen.clearRect(0, 0, wide, tall);
+    flakes.forEach((f, i) => {
+      f.y += f.speed * step;
+      f.phase += f.pace * step;
+      f.turn += f.spin * step;
+      if (f.y > tall + 12) f = flakes[i] = makeFlake(-12);
+      const x = f.x + Math.sin(f.phase) * f.sway;
+      for (const [off, color] of [[1.5, 'rgba(74, 44, 26, 0.28)'], [0, '#fffdf8']]) {
+        pen.save();
+        pen.translate(x + off, f.y + off * 1.3);
+        pen.rotate(f.turn);
+        pen.fillStyle = color;
+        pen.fill(f.shape);
+        pen.restore();
+      }
+    });
+    frame = requestAnimationFrame(draw);
+  };
+  const toggle = () => {
+    cancelAnimationFrame(frame);
+    if (still.matches) { canvas.remove(); return; }
+    document.documentElement.append(canvas);
+    fit();
+    last = performance.now();
+    frame = requestAnimationFrame(draw);
+  };
+  addEventListener('resize', () => { if (!still.matches) fit(); });
+  still.addEventListener('change', toggle);
+  toggle();
+}
